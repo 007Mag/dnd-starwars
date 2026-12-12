@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Edge of the Empire — Character Sheet Roster</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #dfd9cc;
+      --bg-grid: rgba(45, 52, 64, 0.055);
+      --bg-card: #f8f5ee;
+      --bg-card-grad: linear-gradient(180deg, #fcfaf5 0%, #f3efe6 100%);
+      --bg-sub: #ebe6da;
+      --bg-header: #181c22;
+      --text-main: #16191f;
+      --text-muted: #525b68;
+      --border-main: #2a313d;
+      --border-soft: #cdc5b4;
+      --accent: #b45309;
+      --accent-glow: rgba(180, 83, 9, 0.22);
+      --input-bg: #ffffff;
+      --trim-gold: #c2851c;
+    }
+    html.dark {
+      --bg-app: #090c11;
+      --bg-grid: rgba(245, 158, 11, 0.035);
+      --bg-card: #141922;
+      --bg-card-grad: linear-gradient(180deg, #181f2b 0%, #11161f 100%);
+      --bg-sub: #1c2432;
+      --bg-header: #0b0e14;
+      --text-main: #e5e7eb;
+      --text-muted: #94a3b8;
+      --border-main: #3b4659;
+      --border-soft: #263042;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.2);
+      --input-bg: #0d121a;
+      --trim-gold: #f59e0b;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Chamfered Star Wars Panel with Trim & Depth */
+    .eote-box {
+      background: var(--bg-card-grad);
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+    .eote-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--trim-gold), transparent);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .eote-banner {
+      background: linear-gradient(180deg, #252b34 0%, #151920 100%);
+      color: #f8fafc;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 800;
+      border-bottom: 2px solid var(--trim-gold);
+      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+    }
+    .eote-subpanel {
+      background-color: var(--bg-sub);
+      border: 1px solid var(--border-soft);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    input, textarea, select {
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .die-prof {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      background: linear-gradient(135deg, #fde047 0%, #ca8a04 100%);
+      color: #111827;
+      font-weight: 900;
+      font-size: 9px;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+    .die-abil {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #4ade80 0%, #15803d 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 9px;
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    .tab-btn {
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+      border-color: #f59e0b;
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.35);
+    }
+    html.dark .tab-btn.active {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #0f172a;
+      border-color: #fde68a;
+    }
+
+    .talent-card {
+      background: var(--bg-card-grad);
+      border: 2px solid var(--border-main);
+      box-shadow: 0 3px 8px -2px rgba(0, 0, 0, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .talent-card:hover {
+      transform: translateY(-1px);
+    }
+    .talent-card.purchased {
+      border-color: #d97706;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.4), 0 6px 14px -3px rgba(217, 119, 6, 0.25);
+    }
+    .talent-head-passive {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+    }
+    .talent-head-active {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      color: #ffffff;
+    }
+    .ranked-diamond {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #0f172a;
+      transform: rotate(45deg);
+      shrink: 0;
+    }
+    .tree-scroll::-webkit-scrollbar { height: 6px; }
+    .tree-scroll::-webkit-scrollbar-thumb { background: #64748b; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Top Control Bar -->
+  <header class="sticky top-0 z-30 bg-[#14181f]/95 backdrop-blur text-slate-100 border-b-2 border-amber-500/80 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <img id="hdr-avatar" alt="Portrait" class="w-9 h-9 rounded object-cover border-2 border-amber-500/70 bg-slate-800 hidden shrink-0 shadow" />
+        <div id="hdr-avatar-fallback" class="w-9 h-9 rounded bg-gradient-to-br from-amber-600/30 to-amber-900/40 border border-amber-500/60 flex items-center justify-center text-amber-400 font-black text-xs shrink-0">
+          EotE
+        </div>
+        <div class="flex items-center gap-1.5 min-w-0">
+          <select id="char-switcher" class="bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm font-bold rounded px-2 py-1 max-w-[160px] sm:max-w-[220px]"></select>
+          <button id="btn-roster-modal" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold whitespace-nowrap">+ Roster</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 ml-auto">
+        <button id="btn-xp-modal" type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-600/20 border border-amber-500/70 hover:bg-amber-600/30 text-xs shadow-inner">
+          <span class="uppercase font-bold text-amber-300 text-[10px]">XP</span>
+          <span id="hdr-xp-avail" class="font-black text-amber-400 text-sm">25</span>
+          <span class="text-slate-400 text-[11px]">/ <span id="hdr-xp-total">100</span></span>
+        </button>
+        <button id="btn-theme" type="button" title="Toggle Paper / Dark Datapad" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold">
+          Dark
+        </button>
+        <button id="btn-data-modal" type="button" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold">
+          Backup
+        </button>
+        <span id="save-badge" class="text-[10px] px-1.5 py-1 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-700/60 font-semibold hidden sm:inline">Saved</span>
+      </div>
+    </div>
+
+    <nav class="max-w-6xl mx-auto px-3 pb-2 flex gap-1.5 overflow-x-auto">
+      <button type="button" data-tab="profile" class="tab-btn active px-3 py-1 rounded text-xs font-bold border border-slate-600 bg-slate-800 text-slate-200 whitespace-nowrap">Profile &amp; Status</button>
+      <button type="button" data-tab="skills" class="tab-btn px-3 py-1 rounded text-xs font-bold border border-slate-600 bg-slate-800 text-slate-200 whitespace-nowrap">Stats &amp; Skills</button>
+      <button type="button" data-tab="talents" class="tab-btn px-3 py-1 rounded text-xs font-bold border border-slate-600 bg-slate-800 text-slate-200 whitespace-nowrap">Talent Trees &amp; Signature</button>
+      <button type="button" data-tab="gear" class="tab-btn px-3 py-1 rounded text-xs font-bold border border-slate-600 bg-slate-800 text-slate-200 whitespace-nowrap">Gear &amp; Story</button>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-2.5 sm:px-4 py-4 space-y-4">
+
+    <!-- ==================== TAB 1: PROFILE, PORTRAIT & STATUS ==================== -->
+    <section id="tab-profile" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <div class="lg:col-span-8 space-y-4">
+          <div class="eote-box p-3 sm:p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b-2 border-[var(--border-main)]">
+              <div class="flex-1 flex flex-wrap items-center gap-2">
+                <div class="eote-banner px-3 py-1 text-[11px]">Character Name</div>
+                <input data-field="name" type="text" class="flex-1 min-w-[160px] text-base sm:text-lg font-extrabold px-2.5 py-1 rounded" />
+              </div>
+              <div class="text-left sm:text-right leading-none shrink-0">
+                <div class="text-[10px] font-black tracking-[0.22em] uppercase text-amber-700 dark:text-amber-400">Star Wars</div>
+                <div class="text-base sm:text-lg font-black tracking-tight uppercase">Edge <span class="text-[11px] font-bold align-middle">of the</span> Empire</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Alias / Nickname</label>
+                <input data-field="alias" type="text" class="w-full rounded px-2 py-1 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Species</label>
+                <input data-field="species" type="text" class="w-full rounded px-2 py-1 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Gender</label>
+                <input data-field="gender" type="text" class="w-full rounded px-2 py-1 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Age</label>
+                <input data-field="age" type="text" class="w-full rounded px-2 py-1 text-xs" />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Primary Career</label>
+                <select id="sel-career" class="w-full rounded px-2 py-1 text-xs font-semibold">
+                  <option value="Engineer">Engineer</option>
+                  <option value="Technician">Technician</option>
+                  <option value="Ace">Ace</option>
+                  <option value="Hired Gun">Hired Gun</option>
+                  <option value="Spy">Spy</option>
+                  <option value="Diplomat">Diplomat</option>
+                  <option value="Custom">Other / Custom</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Height / Weight</label>
+                <input data-field="heightWeight" type="text" class="w-full rounded px-2 py-1 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Body Type</label>
+                <select data-field="bodyType" class="w-full rounded px-2 py-1 text-xs font-semibold">
+                  <option value="Skin">Skin</option>
+                  <option value="Fur">Fur</option>
+                  <option value="Carapace">Carapace</option>
+                  <option value="Chitin">Chitin</option>
+                  <option value="Chassis">Chassis</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Color</label>
+                <input data-field="bodyColor" type="text" placeholder="e.g. Emerald" class="w-full rounded px-2 py-1 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Eye Color</label>
+                <input data-field="eyeColor" type="text" placeholder="e.g. Red" class="w-full rounded px-2 py-1 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Quirks</label>
+                <input data-field="quirks" type="text" class="w-full rounded px-2 py-1 text-xs" />
+              </div>
+              <div class="col-span-2 sm:col-span-4">
+                <label class="block text-[10px] font-bold uppercase text-[var(--text-muted)]">Identifying Features</label>
+                <input data-field="features" type="text" class="w-full rounded px-2 py-1 text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Damage Control -->
+          <div class="eote-box p-3 sm:p-4 space-y-3">
+            <div class="eote-banner px-3 py-1 text-xs text-center">Damage Control</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+              <div class="eote-subpanel rounded p-2">
+                <div class="text-[10px] font-black uppercase text-sky-700 dark:text-sky-400">Strain</div>
+                <div class="flex items-center justify-center gap-1.5 my-1">
+                  <button type="button" data-adj="strainCurrent:-1" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">-</button>
+                  <span id="val-strain-curr" class="text-xl font-black">14</span>
+                  <button type="button" data-adj="strainCurrent:1" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">+</button>
+                </div>
+                <div class="text-[10px] text-[var(--text-muted)] flex items-center justify-center gap-1">
+                  Thresh: <input id="inp-strain-thresh" type="number" min="0" class="w-10 text-center rounded px-1 py-0.5 text-[11px] font-bold" />
+                </div>
+              </div>
+
+              <div class="eote-subpanel rounded p-2">
+                <div class="text-[10px] font-black uppercase text-rose-700 dark:text-rose-400">Wounds</div>
+                <div class="flex items-center justify-center gap-1.5 my-1">
+                  <button type="button" data-adj="woundsCurrent:-1" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">-</button>
+                  <span id="val-wounds-curr" class="text-xl font-black">11</span>
+                  <button type="button" data-adj="woundsCurrent:1" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">+</button>
+                </div>
+                <div class="text-[10px] text-[var(--text-muted)] flex items-center justify-center gap-1">
+                  Thresh: <input id="inp-wounds-thresh" type="number" min="0" class="w-10 text-center rounded px-1 py-0.5 text-[11px] font-bold" />
+                </div>
+              </div>
+
+              <div class="eote-subpanel rounded p-2">
+                <div class="text-[10px] font-black uppercase text-[var(--text-muted)]">Defense</div>
+                <div class="flex items-center justify-center gap-1.5 mt-1">
+                  <button type="button" data-adj="defense:-1" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">-</button>
+                  <span id="val-defense" class="text-lg font-black">0</span>
+                  <button type="button" data-adj="defense:1" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">+</button>
+                </div>
+              </div>
+
+              <div class="eote-subpanel rounded p-2">
+                <div class="text-[10px] font-black uppercase text-[var(--text-muted)]">Soak</div>
+                <div class="flex items-center justify-center gap-1.5 mt-1">
+                  <button type="button" data-adj="soak:-1" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">-</button>
+                  <span id="val-soak" class="text-lg font-black">4</span>
+                  <button type="button" data-adj="soak:1" class="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10px] font-black uppercase text-rose-700 dark:text-rose-400">Critical Injuries</span>
+                <button id="btn-add-crit" type="button" class="text-[10px] px-2 py-0.5 rounded bg-rose-700 hover:bg-rose-600 text-white font-bold">+ Add</button>
+              </div>
+              <div id="crit-list" class="space-y-1.5 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="eote-box p-3 sm:p-4 space-y-2">
+            <div class="eote-banner px-3 py-1 text-xs text-center">Special Rules &amp; Species Traits</div>
+            <textarea data-field="speciesTraits" rows="4" class="w-full rounded p-2 text-xs leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Large Portrait & Advancement -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="eote-box p-3 sm:p-4 flex flex-col items-center space-y-3">
+            <div class="eote-banner px-3 py-1 text-xs w-full text-center">Character Portrait</div>
+            <div class="w-full max-w-[270px] aspect-[5/6] rounded border-2 border-[var(--border-main)] bg-[var(--bg-sub)] overflow-hidden flex items-center justify-center relative shadow-inner">
+              <img id="main-portrait-img" alt="Character Portrait" class="w-full h-full object-cover hidden" />
+              <div id="main-portrait-placeholder" class="text-center p-4">
+                <div class="text-xs font-bold uppercase text-[var(--text-muted)]">No Portrait Uploaded</div>
+                <div class="text-[11px] text-[var(--text-muted)] mt-1">Auto-crops to 300&times;360 (5:6)</div>
+              </div>
+            </div>
+            <div class="flex gap-2 w-full max-w-[270px]">
+              <label class="flex-1 py-1.5 px-3 rounded bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold text-center cursor-pointer shadow">
+                Upload Image
+                <input type="file" accept="image/*" class="hidden portrait-file-input" />
+              </label>
+              <button id="btn-remove-portrait" type="button" class="px-3 py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold">Clear</button>
+            </div>
+          </div>
+
+          <div class="eote-box p-3 sm:p-4 space-y-2.5">
+            <div class="eote-banner px-3 py-1 text-xs text-center">Advancement &amp; XP</div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="eote-subpanel rounded p-2">
+                <div class="text-[10px] text-[var(--text-muted)]">Total</div>
+                <div id="front-xp-total" class="font-black text-base">100</div>
+              </div>
+              <div class="eote-subpanel rounded p-2">
+                <div class="text-[10px] text-[var(--text-muted)]">Spent</div>
+                <div id="front-xp-spent" class="font-black text-base">75</div>
+              </div>
+              <div class="eote-subpanel rounded p-2 border-amber-600/60">
+                <div class="text-[10px] font-bold text-amber-700 dark:text-amber-400">Unspent</div>
+                <div id="front-xp-avail" class="font-black text-base text-amber-700 dark:text-amber-400">25</div>
+              </div>
+            </div>
+            <button id="btn-open-xp-front" type="button" class="w-full py-1.5 rounded bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold shadow">
+              + Add Session XP
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CHARACTERISTICS & SKILLS ==================== -->
+    <section id="tab-skills" class="tab-panel hidden space-y-3">
+      <div class="eote-box p-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-black uppercase tracking-wide">Characteristics &amp; Skills</h2>
+          <p class="text-[11px] text-[var(--text-muted)]">
+            Dice Pool: Total = max(Stat, Rank) &bull; Yellow = min(Stat, Rank) &bull; Green = rest &bull; Career: 5&times;rank, Non-Career: 5&times;rank+5
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+            <input id="chk-spend-xp-skills" type="checkbox" class="accent-amber-600" checked />
+            <span>Auto-spend XP</span>
+          </label>
+          <select id="skill-filter" class="rounded px-2 py-1 text-xs font-semibold">
+            <option value="all">Show All Skills</option>
+            <option value="ranked">Trained Only (Rank &ge; 1)</option>
+            <option value="career">Career Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="char-skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: TALENT TREES & SIGNATURE ABILITY ==================== -->
+    <section id="tab-talents" class="tab-panel hidden space-y-4">
+      <div class="eote-box p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="active-tree-title" class="text-sm sm:text-base font-black uppercase tracking-wide">Engineer: Mechanic Talent Tree</h2>
+          <p class="text-[11px] text-[var(--text-muted)]">Blue = Passive &bull; Red = Active &bull; Diamond = Ranked &bull; Tap any box to buy/refund.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+            <input id="chk-spend-xp-talents" type="checkbox" class="accent-amber-600" checked />
+            <span>Auto-spend XP</span>
+          </label>
+          <span class="text-xs px-2.5 py-1 rounded bg-amber-700 text-white font-bold shadow">
+            Talents + Sig: <span id="tree-xp-spent">75</span> XP
+          </span>
+        </div>
+      </div>
+
+      <!-- Specialization Switcher & Buyer (All 6 Careers / 36 Specs) -->
+      <div class="eote-box p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[10px] font-black uppercase text-[var(--text-muted)]">Your Specialization Trees (Tap to Switch)</div>
+          <span class="text-xs font-bold">Total Specs: <span id="spec-count-label">1</span></span>
+        </div>
+        <div id="specs-list" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-[var(--border-soft)]">
+          <select id="new-spec-select" class="rounded px-2.5 py-1.5 text-xs flex-1 min-w-[210px]"></select>
+          <button id="btn-buy-spec" type="button" class="px-3 py-1.5 rounded bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow">
+            Buy Spec (<span id="next-spec-cost">20</span> XP)
+          </button>
+        </div>
+      </div>
+
+      <!-- Purchased Summary -->
+      <div class="eote-box p-3">
+        <div class="text-[10px] font-black uppercase text-[var(--text-muted)] mb-1.5">Purchased Talents (All Trees)</div>
+        <div id="purchased-talents-summary" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </div>
+
+      <!-- 5x4 Talent Grid -->
+      <div class="eote-box p-3 sm:p-4 overflow-x-auto tree-scroll">
+        <div class="min-w-[680px] relative" id="talent-tree-wrapper">
+          <svg id="tree-connectors" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 0;"></svg>
+          <div id="talent-tree-grid" class="relative grid grid-cols-4 gap-3.5" style="z-index: 1;"></div>
+        </div>
+      </div>
+
+      <!-- Signature Ability Section -->
+      <div class="eote-box p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-[var(--border-main)]">
+          <div>
+            <div class="eote-banner px-3 py-0.5 text-[11px] inline-block">Signature Ability</div>
+            <p class="text-[11px] text-[var(--text-muted)] mt-1">Attach a Signature Ability when you reach the bottom of a Specialization tree (Base: 30 XP, Upgrades: 10 / 15 XP).</p>
+          </div>
+          <select id="sig-ability-select" class="rounded px-2.5 py-1.5 text-xs font-bold min-w-[220px]"></select>
+        </div>
+
+        <div id="sig-ability-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: GEAR & STORY ==================== -->
+    <section id="tab-gear" class="tab-panel hidden space-y-4">
+      <div class="eote-box p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="eote-banner px-4 py-1 text-xs">Combat Gear — Weapons &amp; Armor</div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold">Encumbrance: <span id="val-enc-curr">1</span> /</span>
+            <input id="inp-enc-thresh" type="number" min="0" placeholder="Thresh" class="w-16 rounded px-2 py-0.5 text-xs font-bold text-center" />
+            <button id="btn-add-weapon" type="button" class="px-2.5 py-1 rounded bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold shadow">+ Add Weapon</button>
+          </div>
+        </div>
+
+        <div id="weapons-list" class="space-y-2.5"></div>
+
+        <div class="eote-subpanel rounded p-2.5">
+          <div class="text-[10px] font-black uppercase text-[var(--text-muted)] mb-1.5">Armor</div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            <input data-field="armorName" type="text" placeholder="Armor Name" class="col-span-2 rounded px-2 py-1 text-xs" />
+            <input data-field="armorDef" type="text" placeholder="Defense" class="rounded px-2 py-1 text-xs" />
+            <input data-field="armorSoak" type="text" placeholder="Soak" class="rounded px-2 py-1 text-xs" />
+            <input data-field="armorEnc" type="text" placeholder="Enc / HP" class="rounded px-2 py-1 text-xs" />
+          </div>
+        </div>
+      </div>
+
+      <div class="eote-box p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="eote-banner px-4 py-1 text-xs">Possessions &amp; Finances</div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-black">Credits: <span id="val-credits" class="text-amber-700 dark:text-amber-400">400</span></span>
+            <button type="button" data-credits="-50" class="px-2 py-1 rounded bg-slate-700 text-white text-xs font-bold">-50</button>
+            <button type="button" data-credits="50" class="px-2 py-1 rounded bg-slate-700 text-white text-xs font-bold">+50</button>
+            <input id="inp-credits-custom" type="number" placeholder="Set" class="w-16 rounded px-2 py-1 text-xs" />
+            <button id="btn-add-item" type="button" class="px-2.5 py-1 rounded bg-amber-700 text-white text-xs font-bold">+ Item</button>
+          </div>
+        </div>
+        <div id="items-list" class="space-y-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="eote-box p-3 sm:p-4 space-y-2">
+          <div class="eote-banner px-3 py-1 text-xs text-center">Obligation</div>
+          <input data-field="obligationType" type="text" placeholder="Type &amp; Severity (e.g., Debt — 10)" class="w-full rounded px-2.5 py-1.5 text-xs font-semibold" />
+          <textarea data-field="obligationNotes" rows="3" placeholder="Your side of the story / how to settle it..." class="w-full rounded p-2 text-xs"></textarea>
+        </div>
+        <div class="eote-box p-3 sm:p-4 space-y-2">
+          <div class="eote-banner px-3 py-1 text-xs text-center">Motivation</div>
+          <input data-field="motivationType" type="text" placeholder="Ambition / Cause / Relationship" class="w-full rounded px-2.5 py-1.5 text-xs font-semibold" />
+          <textarea data-field="motivationNotes" rows="3" placeholder="Motivation details..." class="w-full rounded p-2 text-xs"></textarea>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="eote-box p-3 sm:p-4 space-y-2">
+          <div class="eote-banner px-3 py-1 text-xs text-center">Relationships</div>
+          <textarea data-field="relationships" rows="5" placeholder="Allies, Contacts, Nemeses..." class="w-full rounded p-2 text-xs"></textarea>
+        </div>
+        <div class="eote-box p-3 sm:p-4 space-y-2">
+          <div class="eote-banner px-3 py-1 text-xs text-center">Character Biography &amp; Notes</div>
+          <textarea data-field="notes" rows="5" class="w-full rounded p-2 text-xs leading-relaxed"></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- XP Modal -->
+  <div id="modal-xp" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+    <div class="eote-box max-w-md w-full p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[var(--border-soft)] pb-2">
+        <h3 class="text-sm font-black uppercase">Experience (XP) Manager</h3>
+        <button id="close-xp-modal" type="button" class="text-lg font-bold px-2">&times;</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="eote-subpanel rounded p-2">
+          <div class="text-[10px] text-[var(--text-muted)]">Total Earned</div>
+          <div id="xp-modal-total" class="text-lg font-black">100</div>
+        </div>
+        <div class="eote-subpanel rounded p-2">
+          <div class="text-[10px] text-[var(--text-muted)]">Spent</div>
+          <div id="xp-modal-spent" class="text-lg font-black text-rose-600 dark:text-rose-400">75</div>
+        </div>
+        <div class="eote-subpanel rounded p-2 border-amber-600">
+          <div class="text-[10px] font-bold text-amber-700 dark:text-amber-400">Available</div>
+          <div id="xp-modal-avail" class="text-lg font-black text-amber-700 dark:text-amber-400">25</div>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <div class="text-xs font-bold">Add Session XP</div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-add-xp="5" class="py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">+5</button>
+          <button type="button" data-add-xp="10" class="py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">+10</button>
+          <button type="button" data-add-xp="15" class="py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">+15</button>
+          <button type="button" data-add-xp="20" class="py-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">+20</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="inp-custom-xp" type="number" placeholder="Custom XP (+/-)" class="flex-1 rounded px-2.5 py-1.5 text-xs" />
+          <button id="btn-apply-custom-xp" type="button" class="px-3 py-1.5 rounded bg-amber-700 text-white font-bold text-xs">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roster Modal -->
+  <div id="modal-roster" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+    <div class="eote-box max-w-md w-full p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[var(--border-soft)] pb-2">
+        <h3 class="text-sm font-black uppercase">Character Roster</h3>
+        <button id="close-roster-modal" type="button" class="text-lg font-bold px-2">&times;</button>
+      </div>
+      <div id="roster-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border-soft)]">
+        <button id="btn-new-char" type="button" class="py-2 px-3 rounded bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold">+ New Blank Sheet</button>
+        <button id="btn-dup-char" type="button" class="py-2 px-3 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">Duplicate Current</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Data Modal -->
+  <div id="modal-data" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+    <div class="eote-box max-w-md w-full p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[var(--border-soft)] pb-2">
+        <h3 class="text-sm font-black uppercase">Save &amp; Roster Backup</h3>
+        <button id="close-data-modal" type="button" class="text-lg font-bold px-2">&times;</button>
+      </div>
+      <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+        All characters and portraits auto-save locally. Export a <code>.json</code> file to back up your entire roster or move it between devices.
+      </p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btn-export-json" type="button" class="py-2 px-3 rounded bg-amber-700 hover:bg-amber-600 text-white font-bold text-xs">Export Roster (.json)</button>
+        <label class="py-2 px-3 rounded bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs text-center cursor-pointer">
+          Import Roster
+          <input id="inp-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+      <div class="pt-2 border-t border-[var(--border-soft)] flex items-center justify-between">
+        <span class="text-[11px] text-[var(--text-muted)]">Reset Enji Nero' to 25 XP snapshot?</span>
+        <button id="btn-reset-confirm" type="button" class="px-2.5 py-1 rounded bg-rose-700 text-white text-xs font-bold">Reset Current</button>
+      </div>
+      <div id="reset-confirm-box" class="hidden p-2.5 rounded bg-rose-950/20 border border-rose-600 flex items-center justify-between gap-2">
+        <span class="text-xs font-semibold">Reset this character?</span>
+        <div class="flex gap-1.5">
+          <button id="btn-reset-cancel" type="button" class="px-2 py-1 rounded bg-slate-600 text-white text-xs">Cancel</button>
+          <button id="btn-reset-yes" type="button" class="px-2 py-1 rounded bg-rose-700 text-white text-xs font-bold">Yes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden px-3.5 py-2 rounded bg-[#181c22] border border-amber-500 text-amber-300 text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const ROSTER_KEY = 'eote_character_roster_v3';
+    const THEME_KEY = 'eote_sheet_theme_v2';
+
+    const n = (row, col, name, cost, type, ranked, desc, right = false, down = false) => ({
+      id: `r${row}c${col}`, row, col, name, cost, type: type === 'A' ? 'Active' : 'Passive', ranked: !!ranked, desc, right, down
+    });
+
+    // All 36 Specializations across 6 Careers (Engineer, Technician, Ace, Hired Gun, Spy, Diplomat)
+    const TALENT_TREES = {
+      // ==================== ENGINEER ====================
+      'Engineer: Mechanic': [
+        n(1,1,'Gearhead',5,'P',1,'Remove Setback/rank from Mechanics. Halve mod credit cost.',0,1),
+        n(1,2,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(1,3,'Fine Tuning',5,'P',1,'Reduce 1 extra system strain/rank on starship/vehicle.',0,1),
+        n(1,4,'Solid Repairs',5,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(2,1,'Redundant Systems',10,'A',0,'1/session: Easy Mechanics to harvest parts without breaking source.',1,1),
+        n(2,2,'Solid Repairs',10,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(2,3,'Gearhead',10,'P',1,'Remove Setback/rank from Mechanics. Halve mod credit cost.',1,1),
+        n(2,4,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,1,'Solid Repairs',15,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(3,2,'Enduring',15,'P',1,'Gain +1 soak value.',1,1),
+        n(3,3,'Bad Motivator',15,'A',0,'1/session: Hard Mechanics to make targeted device fail.',1,1),
+        n(3,4,'Toughened',15,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,1,'Contraption',20,'A',0,'1/session: Hard Mechanics to fashion device from parts on hand.',0,1),
+        n(4,2,'Solid Repairs',20,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(4,3,'Fine Tuning',20,'P',1,'Reduce 1 extra system strain/rank on starship/vehicle.',1,1),
+        n(4,4,'Hard Headed',20,'A',1,'Daunting Discipline (-1/rank) to clear Staggered/Disoriented.',0,1),
+        n(5,1,'Natural Tinkerer',25,'A',0,'1/session: Re-roll any 1 Mechanics check.'),
+        n(5,2,'Hold Together',25,'A',0,'1 Destiny: Turn starship/vehicle damage into system strain.',1,0),
+        n(5,3,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,4,'Improved Hard Headed',25,'A',0,'Use Hard Headed when incapacitated by strain.')
+      ],
+      'Engineer: Droid Specialist': [
+        n(1,1,'Design Flaw',5,'A',0,'Add Threat = ranks when attacking droids with personal weapon.',0,1),
+        n(1,2,'Speaks Binary',5,'P',1,'Grant Boost/rank when directing NPC droids.',0,1),
+        n(1,3,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,4,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(2,1,'Hidden Storage',10,'P',1,'Hidden gear/vehicle storage holding Enc = ranks.',0,1),
+        n(2,2,'Combat Programming',10,'A',0,'1/encounter: Hard Computers to grant droid 2 combat skills.',0,1),
+        n(2,3,'Repair Patch Spec.',10,'P',1,'Emergency repair patches heal +1 extra wound/rank.',1,1),
+        n(2,4,'Gearhead',10,'P',1,'Remove Setback/rank from Mechanics. Halve mod cost.',0,1),
+        n(3,1,'Gearhead',15,'P',1,'Remove Setback/rank from Mechanics. Halve mod cost.',0,1),
+        n(3,2,'Machine Mender',15,'P',1,'Heal +1 extra wound/rank with Mechanics.',1,1),
+        n(3,3,'Hidden Storage',15,'P',1,'Hidden gear/vehicle storage holding Enc = ranks.',0,1),
+        n(3,4,'Speaks Binary',15,'P',1,'Grant Boost/rank when directing NPC droids.',0,1),
+        n(4,1,'Design Flaw',20,'A',0,'Add Threat = ranks when attacking droids.',0,1),
+        n(4,2,'Desperate Repairs',20,'A',0,'1/session: Hard Mechanics on droid to heal strain & 1 Crit.',0,1),
+        n(4,3,'Machine Mender',20,'P',1,'Heal +1 extra wound/rank with Mechanics.',1,1),
+        n(4,4,'Grit',20,'P',1,'Gain +1 strain threshold.',0,1),
+        n(5,1,'Repair Patch Spec.',25,'P',1,'Emergency repair patches heal +1 extra wound/rank.',1,0),
+        n(5,2,'Master Artisan',25,'A',0,'1/round: Suffer 2 strain to reduce Mechanics difficulty by 1.',1,0),
+        n(5,3,'Reroute Processors',25,'A',0,'1/encounter: Average Computers to swap 1 droid stat point.'),
+        n(5,4,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).')
+      ],
+      'Engineer: Saboteur': [
+        n(1,1,'Resolve',5,'P',1,'Suffer 1 less involuntary strain/rank (min 1).',0,1),
+        n(1,2,'Second Wind',5,'A',1,'1/encounter incidental: heal strain = ranks.',0,1),
+        n(1,3,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,4,'Rapid Recovery',5,'P',1,'Heal +1 extra strain/rank after encounter.',0,1),
+        n(2,1,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,2,'Powerful Blast',10,'P',1,'+1 Blast damage/rank on explosives/grenades.',1,1),
+        n(2,3,'Toughened',10,'P',1,'Gain +2 wound threshold.',0,1),
+        n(2,4,'Second Wind',10,'A',1,'1/encounter incidental: heal strain = ranks.',0,1),
+        n(3,1,'Time to Go',15,'A',0,'1 Destiny: Incidental Move into cover/out of blast.',0,1),
+        n(3,2,'Rapid Recovery',15,'P',1,'Heal +1 extra strain/rank after encounter.',1,1),
+        n(3,3,'Resolve',15,'P',1,'Suffer 1 less involuntary strain/rank (min 1).',0,1),
+        n(3,4,'Hard Headed',15,'A',1,'Daunting Discipline (-1/rank) to clear Staggered/Disoriented.',0,1),
+        n(4,1,'Improved Time to Go',20,'A',0,'Time to Go also lets 1 engaged ally Move.',0,1),
+        n(4,2,'Powerful Blast',20,'P',1,'+1 Blast damage/rank on explosives/grenades.',0,1),
+        n(4,3,'Selective Detonation',20,'A',1,'Spend Advantage to exclude 1 Blast target/rank.',1,1),
+        n(4,4,'Toughened',20,'P',1,'Gain +2 wound threshold.',0,1),
+        n(5,1,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,2,'Master Grenadier',25,'P',0,'Decrease Blast Advantage cost by 1 (min 1).',1,0),
+        n(5,3,'Selective Detonation',25,'A',1,'Spend Advantage to exclude 1 Blast target/rank.'),
+        n(5,4,'Improved Hard Headed',25,'A',0,'Use Hard Headed when incapacitated by strain.')
+      ],
+      'Engineer: Sapper': [
+        n(1,1,'Construction Spec.',5,'P',1,'Remove Setback/rank building defenses/fortifications.',0,1),
+        n(1,2,'Toughened',5,'P',1,'Gain +2 wound threshold.',1,1),
+        n(1,3,'Durable',5,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',0,1),
+        n(1,4,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,1,'Know Schematic',10,'A',0,'1/session: Hard Knowledge (Education) for building/ship layout.',0,1),
+        n(2,2,'Contraption',10,'A',0,'1/session: Hard Mechanics to fashion device from parts on hand.',1,1),
+        n(2,3,'Construction Spec.',10,'P',1,'Remove Setback/rank building defenses/fortifications.',0,1),
+        n(2,4,'Powerful Blast',10,'P',1,'+1 Blast damage/rank on explosives/grenades.',0,1),
+        n(3,1,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,2,'Durable',15,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',0,1),
+        n(3,3,'Improvised Defenses',15,'A',0,'Average Survival to create cover for up to 4 allies.',1,1),
+        n(3,4,'Powerful Blast',15,'P',1,'+1 Blast damage/rank on explosives/grenades.',0,1),
+        n(4,1,'Utility Belt',20,'A',0,'1 Destiny: Produce undocumented item/weapon from belt.',0,1),
+        n(4,2,'Strong Arm',20,'P',0,'Treat thrown weapons as 1 greater range band.',0,1),
+        n(4,3,'Improvised Detonation',20,'A',0,'1/session: Hard Mechanics to build explosive.',1,1),
+        n(4,4,'Master Grenadier',20,'P',0,'Decrease Blast Advantage cost by 1 (min 1).',0,1),
+        n(5,1,'Weak Foundation',25,'A',0,'1/session: Hard Knowledge (Warfare) vs fixed structure.'),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Improvised Position',25,'A',0,'Hard Mechanics to build cover for group & vehicles.'),
+        n(5,4,'Master Demolitionist',25,'A',0,'Spend Triumph/2 Adv to extend explosive Blast range.')
+      ],
+      'Engineer: Scientist': [
+        n(1,1,'Knowledge Spec.',5,'A',1,'Spend Triumph on chosen Knowledge for +Successes = ranks.',0,1),
+        n(1,2,'Respected Scholar',5,'P',1,'Downgrade difficulty with institutes of learning by 1/rank.',0,1),
+        n(1,3,'Researcher',5,'P',1,'Remove Setback/rank on Knowledge; half research time.',0,1),
+        n(1,4,'Speaks Binary',5,'P',1,'Grant Boost/rank when directing NPC droids.',0,1),
+        n(2,1,'Researcher',10,'P',1,'Remove Setback/rank on Knowledge; half research time.',0,1),
+        n(2,2,'Knowledge Spec.',10,'A',1,'Spend Triumph on chosen Knowledge for +Successes = ranks.',0,1),
+        n(2,3,'Hidden Storage',10,'P',1,'Hidden gear/vehicle storage holding Enc = ranks.',1,1),
+        n(2,4,'Tinkerer',10,'P',1,'Add +1 hard point to items = ranks (1/item).',0,1),
+        n(3,1,'Respected Scholar',15,'P',1,'Downgrade difficulty with institutes of learning by 1/rank.',0,1),
+        n(3,2,'Mental Fortress',15,'A',0,'1 Destiny: Ignore Crit effects on Int/Cun for encounter.',1,1),
+        n(3,3,'Speaks Binary',15,'P',1,'Grant Boost/rank when directing NPC droids.',0,1),
+        n(3,4,'Inventor',15,'P',1,'Add Boost or remove Setback/rank crafting/modifying.',0,1),
+        n(4,1,'Natural Scholar',20,'A',0,'1/session: Re-roll any 1 Knowledge check.',0,1),
+        n(4,2,'Stroke of Genius',20,'A',0,'1/session: Make any skill check using Intellect.',0,1),
+        n(4,3,'Inventor',20,'P',1,'Add Boost or remove Setback/rank crafting/modifying.',1,1),
+        n(4,4,'Tinkerer',20,'P',1,'Add +1 hard point to items = ranks (1/item).',0,1),
+        n(5,1,'Intense Focus',25,'A',0,'Maneuver: Suffer 1 strain to upgrade next skill check.',1,0),
+        n(5,2,'Careful Planning',25,'A',0,'1/session: Introduce a narrative fact as if Destiny spent.',1,0),
+        n(5,3,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).'),
+        n(5,4,'Utility Belt',25,'A',0,'1 Destiny: Produce undocumented item/weapon from belt.')
+      ],
+      'Engineer: Shipwright': [
+        n(1,1,'Dockyard Expertise',5,'A',1,'Average Knowledge (Ed) at dock: -25% repair cost/time/rank.',0,1),
+        n(1,2,'Eye for Detail',5,'A',1,'Suffer strain <= ranks to convert Success to Advantage.',0,1),
+        n(1,3,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,4,'Creative Design',5,'P',1,'On crafting success, apply Adv = ranks (GM Threat).',0,1),
+        n(2,1,'Solid Repairs',10,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(2,2,'Fine Tuning',10,'P',1,'Reduce 1 extra system strain/rank on starship/vehicle.',0,1),
+        n(2,3,'Eye for Detail',10,'A',1,'Suffer strain <= ranks to convert Success to Advantage.',1,1),
+        n(2,4,'Debilitating Shot',10,'A',0,'Spend 2 Adv on vehicle hit to reduce target speed by 1.',0,1),
+        n(3,1,'Know Schematic',15,'A',0,'1/session: Hard Knowledge (Education) for building/ship layout.',0,1),
+        n(3,2,'Dockyard Expertise',15,'A',1,'Average Knowledge (Ed) at dock: -25% repair cost/time/rank.',1,1),
+        n(3,3,'Smart Handling',15,'A',0,'1/session: Hard Knowledge (Ed) to boost ship handling.',0,1),
+        n(3,4,'Creative Design',15,'P',1,'On crafting success, apply Adv = ranks (GM Threat).',0,1),
+        n(4,1,'Bought Info',20,'A',0,'Spend 50x diff credits to pass Knowledge check with 1 Suc.',0,1),
+        n(4,2,'Push the Specs',20,'A',0,'Average Knowledge (Ed) to boost ship top speed by 1.',0,1),
+        n(4,3,'Solid Repairs',20,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',1,1),
+        n(4,4,'Creative Design',20,'P',1,'On crafting success, apply Adv = ranks (GM Threat).',0,1),
+        n(5,1,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,2,'Master Artisan',25,'A',0,'1/round: Suffer 2 strain to reduce Mechanics difficulty by 1.',1,0),
+        n(5,3,'Stroke of Genius',25,'A',0,'1/session: Make any skill check using Intellect.'),
+        n(5,4,'Exhaust Port',25,'A',0,'1 Destiny: Ignore Massive rule for starship/vehicle attack.')
+      ],
+
+      // ==================== TECHNICIAN ====================
+      'Technician: Cyber Tech': [
+        n(1,1,'Cyberneticist',5,'P',1,'Remove Setback/rank on cybernetics; 50% less cost.',0,1),
+        n(1,2,'More Machine Than Man',5,'P',1,'Increase cybernetic implant cap by +1/rank.',0,1),
+        n(1,3,'Engineered Redundancies',5,'P',0,'Heal with emergency repair patches & Mechanics checks.',0,1),
+        n(1,4,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(2,1,'Eye for Detail',10,'A',1,'Suffer strain <= ranks to convert Success to Advantage.',0,1),
+        n(2,2,'Toughened',10,'P',1,'Gain +2 wound threshold.',0,1),
+        n(2,3,'Energy Transfer',10,'A',0,'Maneuver: Suffer 1 strain to power device/ammo.',0,1),
+        n(2,4,'Cyberneticist',10,'P',1,'Remove Setback/rank on cybernetics; 50% less cost.',0,1),
+        n(3,1,'Overcharge',15,'A',0,'1/encounter: Hard Mechanics to overcharge 1 cybernetic.',0,1),
+        n(3,2,'More Machine Than Man',15,'P',1,'Increase cybernetic implant cap by +1/rank.',1,1),
+        n(3,3,'Durable',15,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',0,1),
+        n(3,4,'Surgeon',15,'P',1,'Heal +1 extra wound/rank with Medicine.',0,1),
+        n(4,1,'Improved Overcharge',20,'A',0,'Spend 2 Adv/Triumph on Overcharge for immediate action.',0,1),
+        n(4,2,'Utility Belt',20,'A',0,'1 Destiny: Produce undocumented item/weapon from belt.',0,1),
+        n(4,3,'More Machine Than Man',20,'P',1,'Increase cybernetic implant cap by +1/rank.',1,1),
+        n(4,4,'Surgeon',20,'P',1,'Heal +1 extra wound/rank with Medicine.',0,1),
+        n(5,1,'More Machine Than Man',25,'P',1,'Increase cybernetic implant cap by +1/rank.',0,0),
+        n(5,2,'Durable',25,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',1,0),
+        n(5,3,'Supreme Overcharge',25,'A',0,'Overcharge any number of installed cybernetics.'),
+        n(5,4,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).')
+      ],
+      'Technician: Droid Tech': [
+        n(1,1,'Machine Mender',5,'P',1,'Heal +1 extra wound/rank with Mechanics.',0,1),
+        n(1,2,'Hidden Storage',5,'P',1,'Hidden gear/vehicle storage holding Enc = ranks.',0,1),
+        n(1,3,'Speaks Binary',5,'P',1,'Grant Boost/rank when directing NPC droids.',0,1),
+        n(1,4,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,1,'Deft Maker',10,'P',1,'Remove Setback/rank on droids; 50% material cost.',0,1),
+        n(2,2,'Eye for Detail',10,'A',1,'Suffer strain <= ranks to convert Success to Advantage.',0,1),
+        n(2,3,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,4,'Speaks Binary',10,'P',1,'Grant Boost/rank when directing NPC droids.',0,1),
+        n(3,1,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,2,'Supreme Speaks Binary',15,'A',0,'1/encounter: Droids <= ranks use your rank in 1 skill.',1,1),
+        n(3,3,'Improved Speaks Binary',15,'P',0,'Directed droids grant +1 extra Boost.',0,1),
+        n(3,4,'Hidden Storage',15,'P',1,'Hidden gear/vehicle storage holding Enc = ranks.',0,1),
+        n(4,1,'Redundant Systems',20,'A',0,'1/session: Easy Mechanics to harvest parts safely.',0,1),
+        n(4,2,'Machine Mender',20,'P',1,'Heal +1 extra wound/rank with Mechanics.',0,1),
+        n(4,3,'Speaks Binary',20,'P',1,'Grant Boost/rank when directing NPC droids.',1,1),
+        n(4,4,'Deft Maker',20,'P',1,'Remove Setback/rank on droids; 50% material cost.',0,1),
+        n(5,1,'Eye for Detail',25,'A',1,'Suffer strain <= ranks to convert Success to Advantage.',1,0),
+        n(5,2,'Reroute Processors',25,'A',0,'1/encounter: Average Computers to swap 1 droid stat point.',1,0),
+        n(5,3,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).'),
+        n(5,4,'Machine Mender',25,'P',1,'Heal +1 extra wound/rank with Mechanics.')
+      ],
+      'Technician: Mechanic': [
+        n(1,1,'Gearhead',5,'P',1,'Remove Setback/rank from Mechanics. Halve mod credit cost.',0,1),
+        n(1,2,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(1,3,'Fine Tuning',5,'P',1,'Reduce 1 extra system strain/rank on starship/vehicle.',0,1),
+        n(1,4,'Solid Repairs',5,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(2,1,'Redundant Systems',10,'A',0,'1/session: Easy Mechanics to harvest parts without breaking source.',1,1),
+        n(2,2,'Solid Repairs',10,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(2,3,'Gearhead',10,'P',1,'Remove Setback/rank from Mechanics. Halve mod credit cost.',1,1),
+        n(2,4,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,1,'Solid Repairs',15,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(3,2,'Enduring',15,'P',1,'Gain +1 soak value.',1,1),
+        n(3,3,'Bad Motivator',15,'A',0,'1/session: Hard Mechanics to make targeted device fail.',1,1),
+        n(3,4,'Toughened',15,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,1,'Contraption',20,'A',0,'1/session: Hard Mechanics to fashion device from parts on hand.',0,1),
+        n(4,2,'Solid Repairs',20,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(4,3,'Fine Tuning',20,'P',1,'Reduce 1 extra system strain/rank on starship/vehicle.',1,1),
+        n(4,4,'Hard Headed',20,'A',1,'Daunting Discipline (-1/rank) to clear Staggered/Disoriented.',0,1),
+        n(5,1,'Natural Tinkerer',25,'A',0,'1/session: Re-roll any 1 Mechanics check.'),
+        n(5,2,'Hold Together',25,'A',0,'1 Destiny: Turn starship/vehicle damage into system strain.',1,0),
+        n(5,3,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,4,'Improved Hard Headed',25,'A',0,'Use Hard Headed when incapacitated by strain.')
+      ],
+      'Technician: Modder': [
+        n(1,1,'Tinkerer',5,'P',1,'Add +1 hard point to items = ranks (1/item).',0,1),
+        n(1,2,'Resolve',5,'P',1,'Suffer 1 less involuntary strain/rank (min 1).',0,1),
+        n(1,3,'Know Somebody',5,'A',1,'1/session: Reduce legal item rarity by 1/rank.',0,1),
+        n(1,4,'Signature Vehicle',5,'P',0,'Upgrade all Mechanics checks on 1 Signature Vehicle.',0,1),
+        n(2,1,'Gearhead',10,'P',1,'Remove Setback/rank from Mechanics. Halve mod cost.',0,1),
+        n(2,2,'Tinkerer',10,'P',1,'Add +1 hard point to items = ranks (1/item).',0,1),
+        n(2,3,'Fancy Paint Job',10,'P',0,'Upgrade Charm/Deception/Neg near Signature Vehicle.',0,1),
+        n(2,4,'Larger Project',10,'P',1,'Signature Vehicle can be +1 silhouette larger/rank.',0,1),
+        n(3,1,'Resourceful Refit',15,'A',0,'Average Mechanics to scavenge attachment toward new one.',1,1),
+        n(3,2,'Resolve',15,'P',1,'Suffer 1 less involuntary strain/rank (min 1).',0,1),
+        n(3,3,'Larger Project',15,'P',1,'Signature Vehicle can be +1 silhouette larger/rank.',0,1),
+        n(3,4,'Toughened',15,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,1,'Jurry Rigged',20,'P',1,'Give 1 weapon/armor/item a permanent improvement.',0,1),
+        n(4,2,'Hidden Storage',20,'P',1,'Hidden gear/vehicle storage holding Enc = ranks.',1,1),
+        n(4,3,'Tinkerer',20,'P',1,'Add +1 hard point to items = ranks (1/item).',0,1),
+        n(4,4,'Gearhead',20,'P',1,'Remove Setback/rank from Mechanics. Halve mod cost.',0,1),
+        n(5,1,'Jurry Rigged',25,'P',1,'Give 1 weapon/armor/item a permanent improvement.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Natural Tinkerer',25,'A',0,'1/session: Re-roll any 1 Mechanics check.'),
+        n(5,4,'Custom Loadout',25,'P',0,'Add 2 additional hard points to Signature Vehicle.')
+      ],
+      'Technician: Outlaw Tech': [
+        n(1,1,'Tinkerer',5,'P',1,'Add +1 hard point to items = ranks (1/item).',0,1),
+        n(1,2,'Utinni!',5,'P',1,'Remove Setback/rank & half time scavenging gear.',0,1),
+        n(1,3,'Speaks Binary',5,'P',1,'Grant Boost/rank when directing NPC droids.',0,1),
+        n(1,4,'Tinkerer',5,'P',1,'Add +1 hard point to items = ranks (1/item).',0,1),
+        n(2,1,'Solid Repairs',10,'P',1,'Repair +1 hull trauma/rank on starship/vehicle.',0,1),
+        n(2,2,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,3,'Utinni!',10,'P',1,'Remove Setback/rank & half time scavenging gear.',0,1),
+        n(2,4,'Toughened',10,'P',1,'Gain +2 wound threshold.',0,1),
+        n(3,1,'Utility Belt',15,'A',0,'1 Destiny: Produce undocumented item/weapon from belt.',0,1),
+        n(3,2,'Side Step',15,'A',1,'Maneuver: Suffer strain <= ranks to upgrade ranged defense.',1,1),
+        n(3,3,'Brace',15,'A',1,'Maneuver: Remove environmental Setback/rank.',1,1),
+        n(3,4,'Defensive Stance',15,'A',1,'Maneuver: Suffer strain <= ranks to upgrade melee defense.',0,1),
+        n(4,1,'Jurry Rigged',20,'P',1,'Give 1 weapon/armor/item a permanent improvement.',0,1),
+        n(4,2,'Speaks Binary',20,'P',1,'Grant Boost/rank when directing NPC droids.',0,1),
+        n(4,3,'Inventor',20,'P',1,'Add Boost or remove Setback/rank crafting/modifying.',0,1),
+        n(4,4,'Jurry Rigged',20,'P',1,'Give 1 weapon/armor/item a permanent improvement.',0,1),
+        n(5,1,'Inventor',25,'P',1,'Add Boost or remove Setback/rank crafting/modifying.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).'),
+        n(5,3,'Know Schematic',25,'A',0,'1/session: Hard Knowledge (Education) for building/ship layout.',1,0),
+        n(5,4,'Brace',25,'A',1,'Maneuver: Remove environmental Setback/rank.')
+      ],
+      'Technician: Slicer': [
+        n(1,1,'Codebreaker',5,'P',1,'Remove Setback/rank & -1 diff breaking codes.',0,1),
+        n(1,2,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,3,'Technical Aptitude',5,'P',1,'Reduce computer task time by 25%/rank.',0,1),
+        n(1,4,'Bypass Security',5,'P',1,'Remove Setback/rank disabling security/locks.',0,1),
+        n(2,1,'Defensive Slicing',10,'P',1,'Add Setback/rank to opponents slicing your systems.',0,1),
+        n(2,2,'Technical Aptitude',10,'P',1,'Reduce computer task time by 25%/rank.',1,1),
+        n(2,3,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,4,'Bypass Security',10,'P',1,'Remove Setback/rank disabling security/locks.',0,1),
+        n(3,1,'Natural Programmer',15,'A',0,'1/session: Re-roll any 1 Computers or Astrogation check.',0,1),
+        n(3,2,'Bypass Security',15,'P',1,'Remove Setback/rank disabling security/locks.',1,1),
+        n(3,3,'Defensive Slicing',15,'P',1,'Add Setback/rank to opponents slicing your systems.',0,1),
+        n(3,4,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,1,'Defensive Slicing',20,'P',1,'Add Setback/rank to opponents slicing your systems.',0,1),
+        n(4,2,'Improved Def. Slicing',20,'P',0,'Defensive Slicing upgrades opponent difficulty instead.',1,1),
+        n(4,3,'Codebreaker',20,'P',1,'Remove Setback/rank & -1 diff breaking codes.',0,1),
+        n(4,4,'Resolve',20,'P',1,'Suffer 1 less involuntary strain/rank (min 1).',0,1),
+        n(5,1,'Skilled Slicer',25,'A',0,'Spend Triumph on Computers for further checks as maneuvers.',1,0),
+        n(5,2,'Master Slicer',25,'A',0,'1/round: Suffer 2 strain to reduce Computers diff by 1.',1,0),
+        n(5,3,'Mental Fortress',25,'A',0,'1 Destiny: Ignore Crit effects on Int/Cun for encounter.',1,0),
+        n(5,4,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).')
+      ],
+
+      // ==================== ACE ====================
+      'Ace: Beast Rider': [
+        n(1,1,'Forager',5,'P',0,'Remove up to 2 Setback & half time foraging.',0,1),
+        n(1,2,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(1,3,'Outdoorsman',5,'P',1,'Remove Setback/rank in terrain; half overland travel.',0,1),
+        n(1,4,'Beast Wrangler',5,'P',1,'Add Boost/rank to tame or wrangle creatures.',0,1),
+        n(2,1,'Outdoorsman',10,'P',1,'Remove Setback/rank in terrain; half overland travel.',0,1),
+        n(2,2,'Expert Tracker',10,'P',1,'Remove Setback/rank & half time tracking.',0,1),
+        n(2,3,'Toughened',10,'P',1,'Gain +2 wound threshold.',0,1),
+        n(2,4,'Expert Handler',10,'P',1,'Remove Setback/rank on Survival to ride beasts.',0,1),
+        n(3,1,'Expert Tracker',15,'P',1,'Remove Setback/rank & half time tracking.',0,1),
+        n(3,2,'Beast Wrangler',15,'P',1,'Add Boost/rank to tame or wrangle creatures.',1,1),
+        n(3,3,"Let's Ride",15,'A',0,'1/round incidental: mount/dismount or enter cockpit.',0,1),
+        n(3,4,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,1,'Improved Spur',20,'A',0,'Suffer 1 strain to Spur as maneuver at Average diff.',1,1),
+        n(4,2,'Spur',20,'A',0,'Hard Survival to boost beast top speed by 1.',0,1),
+        n(4,3,'Natural Outdoorsman',20,'A',0,'1/session: Re-roll any 1 Resilience or Survival check.',0,1),
+        n(4,4,'Expert Handler',20,'P',1,'Remove Setback/rank on Survival to ride beasts.',0,1),
+        n(5,1,'Supreme Spur',25,'P',0,'Beast only suffers 1 strain/round while Spurred.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Grit',25,'P',1,'Gain +1 strain threshold.',1,0),
+        n(5,4,'Soothing Tone',25,'A',0,'Average Knowledge (Xenology) to heal beast strain.')
+      ],
+      'Ace: Driver': [
+        n(1,1,'Full Throttle',5,'A',0,'Hard Piloting to increase vehicle top speed by 1.',0,1),
+        n(1,2,'All-Terrain Driver',5,'P',0,'Ignore difficult terrain penalties in Planetary.',0,1),
+        n(1,3,'Fine Tuning',5,'P',1,'Reduce 1 extra system strain/rank on starship/vehicle.',0,1),
+        n(1,4,'Gearhead',5,'P',1,'Remove Setback/rank from Mechanics. Halve mod cost.',0,1),
+        n(2,1,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,2,'Skilled Jockey',10,'P',1,'Remove Setback/rank from Piloting checks.',1,1),
+        n(2,3,'Rapid Reaction',10,'A',1,'Suffer strain <= ranks for +Successes on Initiative.',0,1),
+        n(2,4,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,1,'Improved Full Throttle',15,'A',0,'Suffer 1 strain for Full Throttle as maneuver (Average).',0,1),
+        n(3,2,'Tricky Target',15,'P',0,'Vehicle silhouette counts as 1 lower when attacked.',1,1),
+        n(3,3,'Fine Tuning',15,'P',1,'Reduce 1 extra system strain/rank on starship/vehicle.',0,1),
+        n(3,4,'Toughened',15,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,1,'Defensive Driving',20,'P',1,'Increase piloted vehicle defense by 1/rank.',0,1),
+        n(4,2,'Skilled Jockey',20,'P',1,'Remove Setback/rank from Piloting checks.',1,1),
+        n(4,3,'Natural Driver',20,'A',0,'1/session: Re-roll any 1 Piloting (Planetary) or Gunnery.',0,1),
+        n(4,4,'Gearhead',20,'P',1,'Remove Setback/rank from Mechanics. Halve mod cost.',0,1),
+        n(5,1,'Supreme Full Throttle',25,'P',0,'Full Throttle increases top speed by 2 instead of 1.',1,0),
+        n(5,2,'Full Stop',25,'A',0,'Full-stop maneuver to drop speed to 0 (suffer sys strain).',1,0),
+        n(5,3,'Master Driver',25,'A',0,'1/round driving: suffer 2 strain to do action as maneuver.',1,0),
+        n(5,4,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).')
+      ],
+      'Ace: Gunner': [
+        n(1,1,'Durable',5,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',0,1),
+        n(1,2,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,3,'Overwhelm Defenses',5,'A',1,'On missed vehicle shot, spend 2 Adv/rank to lower def.',0,1),
+        n(1,4,'Debilitating Shot',5,'A',0,'Spend 2 Adv on vehicle hit to reduce target speed by 1.',0,1),
+        n(2,1,'Toughened',10,'P',1,'Gain +2 wound threshold.',0,1),
+        n(2,2,'Brace',10,'A',1,'Maneuver: Remove environmental Setback/rank.',1,1),
+        n(2,3,'Spare Clip',10,'P',0,'Cannot run out of ammo due to Despair.',0,1),
+        n(2,4,'True Aim',10,'A',1,'1/round maneuver: Aim + upgrade combat check/rank.',0,1),
+        n(3,1,'Durable',15,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',0,1),
+        n(3,2,'Enduring',15,'P',1,'Gain +1 soak value.',1,1),
+        n(3,3,'Jurry Rigged',15,'P',1,'Give 1 weapon/armor/item a permanent improvement.',0,1),
+        n(3,4,'Overwhelm Defenses',15,'A',1,'On missed vehicle shot, spend 2 Adv/rank to lower def.',0,1),
+        n(4,1,'Toughened',20,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,2,'Enduring',20,'P',1,'Gain +1 soak value.',1,1),
+        n(4,3,'Brace',20,'A',1,'Maneuver: Remove environmental Setback/rank.',0,1),
+        n(4,4,'Exhaust Port',20,'A',0,'1 Destiny: Ignore Massive rule for starship/vehicle attack.',0,1),
+        n(5,1,'Heroic Fortitude',25,'A',0,'1 Destiny: Ignore Crit effects on Brawn/Agility.',1,0),
+        n(5,2,'Jurry Rigged',25,'P',1,'Give 1 weapon/armor/item a permanent improvement.',1,0),
+        n(5,3,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,4,'True Aim',25,'A',1,'1/round maneuver: Aim + upgrade combat check/rank.')
+      ],
+      'Ace: Hotshot': [
+        n(1,1,'Shortcut',5,'P',1,'Add Boost/rank to chase checks.',0,1),
+        n(1,2,'High-G Training',5,'A',1,'Suffer personal strain <= ranks to prevent system strain.',0,1),
+        n(1,3,'Skilled Jockey',5,'P',1,'Remove Setback/rank from Piloting checks.',0,1),
+        n(1,4,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,1,'Second Chances',10,'A',1,'1/encounter: Re-roll positive dice = ranks.',0,1),
+        n(2,2,'Grit',10,'P',1,'Gain +1 strain threshold.',1,1),
+        n(2,3,'Shortcut',10,'P',1,'Add Boost/rank to chase checks.',0,1),
+        n(2,4,'High-G Training',10,'A',1,'Suffer personal strain <= ranks to prevent system strain.',0,1),
+        n(3,1,'Dead to Rights',15,'A',0,'1 Destiny: +half Agility dmg to vehicle weapon hit.',0,1),
+        n(3,2,'High-G Training',15,'A',1,'Suffer personal strain <= ranks to prevent system strain.',1,1),
+        n(3,3,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,4,'Intense Presence',15,'A',0,'1 Destiny: Recover strain = Presence.',0,1),
+        n(4,1,'Second Chances',20,'A',1,'1/encounter: Re-roll positive dice = ranks.',0,1),
+        n(4,2,'Corellian Sendoff',20,'A',0,'Hard Cool to cause 2 ships at Close to collide.',1,1),
+        n(4,3,'Koiogran Turn',20,'A',0,'Maneuver to remove opponent Advantage on your ship.',0,1),
+        n(4,4,'Grit',20,'P',1,'Gain +1 strain threshold.',0,1),
+        n(5,1,'Improved Dead to Rights',25,'A',0,'1 Destiny: +full Agility dmg to vehicle weapon hit.',1,0),
+        n(5,2,'Improved Corellian Sendoff',25,'P',0,'Corellian Sendoff causes major collision.',1,0),
+        n(5,3,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,4,'Showboat',25,'A',0,'Suffer 2 strain in vehicle for Triumph on success / Despair on fail.')
+      ],
+      'Ace: Pilot': [
+        n(1,1,'Full Throttle',5,'A',0,'Hard Piloting to increase vehicle top speed by 1.',0,1),
+        n(1,2,'Skilled Jockey',5,'P',1,'Remove Setback/rank from Piloting checks.',0,1),
+        n(1,3,'Galaxy Mapper',5,'P',1,'Remove Setback/rank & half time on Astrogation.',0,1),
+        n(1,4,"Let's Ride",5,'A',0,'1/round incidental: mount/dismount or enter cockpit.',0,1),
+        n(2,1,'Skilled Jockey',10,'P',1,'Remove Setback/rank from Piloting checks.',0,1),
+        n(2,2,'Dead to Rights',10,'A',0,'1 Destiny: +half Agility dmg to vehicle weapon hit.',1,1),
+        n(2,3,'Galaxy Mapper',10,'P',1,'Remove Setback/rank & half time on Astrogation.',0,1),
+        n(2,4,'Rapid Recovery',10,'P',1,'Heal +1 extra strain/rank after encounter.',0,1),
+        n(3,1,'Improved Full Throttle',15,'A',0,'Suffer 1 strain for Full Throttle as maneuver (Average).',0,1),
+        n(3,2,'Improved Dead to Rights',15,'A',0,'1 Destiny: +full Agility dmg to vehicle weapon hit.',0,1),
+        n(3,3,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,4,'Natural Pilot',15,'A',0,'1/session: Re-roll any 1 Piloting (Space) or Gunnery.',0,1),
+        n(4,1,'Grit',20,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,2,'Supreme Full Throttle',20,'P',0,'Full Throttle increases top speed by 2 instead of 1.',1,1),
+        n(4,3,'Tricky Target',20,'P',0,'Vehicle silhouette counts as 1 lower when attacked.',0,1),
+        n(4,4,'Defensive Driving',20,'P',1,'Increase piloted vehicle defense by 1/rank.',0,1),
+        n(5,1,'Master Pilot',25,'A',0,'1/round in starship: suffer 2 strain for action as maneuver.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Toughened',25,'P',1,'Gain +2 wound threshold.',1,0),
+        n(5,4,'Brilliant Evasion',25,'A',0,'1/encounter: Opposed Piloting to stop 1 foe attacking you.')
+      ],
+      'Ace: Rigger': [
+        n(1,1,'Black Market Contacts',5,'A',1,'Reduce illegal item rarity by 1/rank (+50% cost).',0,1),
+        n(1,2,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(1,3,'Gearhead',5,'P',1,'Remove Setback/rank from Mechanics. Halve mod cost.',0,1),
+        n(1,4,'Larger Project',5,'P',1,'Signature Vehicle can be +1 silhouette larger/rank.',0,1),
+        n(2,1,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,2,'Fancy Paint Job',10,'P',0,'Upgrade Charm/Deception/Neg near Signature Vehicle.',1,1),
+        n(2,3,'Signature Vehicle',10,'P',0,'Upgrade all Mechanics checks on 1 Signature Vehicle.',0,1),
+        n(2,4,'Larger Project',10,'P',1,'Signature Vehicle can be +1 silhouette larger/rank.',0,1),
+        n(3,1,'Black Market Contacts',15,'A',1,'Reduce illegal item rarity by 1/rank (+50% cost).',0,1),
+        n(3,2,'Overstocked Ammo',15,'P',1,'+1 Limited Ammo value/rank on Signature Vehicle.',1,1),
+        n(3,3,'Tuned Maneuvering',15,'P',1,'+1 Handling/rank on Signature Vehicle.',0,1),
+        n(3,4,'Bolstered Armor',15,'P',1,'+1 Armor/rank on Signature Vehicle.',0,1),
+        n(4,1,'Toughened',20,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,2,'Customized Cooling',20,'P',1,'+2 System Strain threshold/rank on Signature Vehicle.',1,1),
+        n(4,3,'Gearhead',20,'P',1,'Remove Setback/rank from Mechanics. Halve mod cost.',0,1),
+        n(4,4,'Fortified Vacuum Seal',20,'P',1,'+1 Hull Trauma threshold/rank on Signature Vehicle.',0,1),
+        n(5,1,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,2,'Tuned Maneuvering',25,'P',1,'+1 Handling/rank on Signature Vehicle.',1,0),
+        n(5,3,'Not Today',25,'A',0,'1/session: Spend 1 Destiny to save Signature Vehicle.'),
+        n(5,4,'Reinforced Frame',25,'P',0,'Signature Vehicle gains Massive 1.')
+      ],
+
+      // ==================== HIRED GUN ====================
+      'Hired Gun: Body Guard': [
+        n(1,1,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(1,2,'Barrage',5,'P',1,'+1 dmg/rank with Ranged (Heavy)/Gunnery at Long/Extreme.',0,1),
+        n(1,3,'Durable',5,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',0,1),
+        n(1,4,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,1,'Body Guard',10,'A',1,'Maneuver: Suffer strain <= ranks to guard engaged ally.',0,1),
+        n(2,2,'Hard Headed',10,'A',1,'Daunting Discipline (-1/rank) to clear Staggered/Disoriented.',1,1),
+        n(2,3,'Barrage',10,'P',1,'+1 dmg/rank with Ranged (Heavy)/Gunnery at Long/Extreme.',0,1),
+        n(2,4,'Brace',10,'A',1,'Maneuver: Remove environmental Setback/rank.',0,1),
+        n(3,1,'Body Guard',15,'A',1,'Maneuver: Suffer strain <= ranks to guard engaged ally.',0,1),
+        n(3,2,'Side Step',15,'A',1,'Maneuver: Suffer strain <= ranks to upgrade ranged defense.',1,1),
+        n(3,3,'Defensive Stance',15,'A',1,'Maneuver: Suffer strain <= ranks to upgrade melee defense.',0,1),
+        n(3,4,'Brace',15,'A',1,'Maneuver: Remove environmental Setback/rank.',0,1),
+        n(4,1,'Enduring',20,'P',1,'Gain +1 soak value.',0,1),
+        n(4,2,'Side Step',20,'A',1,'Maneuver: Suffer strain <= ranks to upgrade ranged defense.',1,1),
+        n(4,3,'Defensive Stance',20,'A',1,'Maneuver: Suffer strain <= ranks to upgrade melee defense.',0,1),
+        n(4,4,'Hard Headed',20,'A',1,'Daunting Discipline (-1/rank) to clear Staggered/Disoriented.',0,1),
+        n(5,1,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,2,'Barrage',25,'P',1,'+1 dmg/rank with Ranged (Heavy)/Gunnery at Long/Extreme.',1,0),
+        n(5,3,'Toughened',25,'P',1,'Gain +2 wound threshold.',1,0),
+        n(5,4,'Improved Hard Headed',25,'A',0,'Use Hard Headed when incapacitated by strain.')
+      ],
+      'Hired Gun: Demolitionist': [
+        n(1,1,'Powerful Blast',5,'P',1,'+1 Blast damage/rank on explosives/grenades.',0,1),
+        n(1,2,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,3,'Selective Detonation',5,'A',1,'Spend Advantage to exclude 1 Blast target/rank.',0,1),
+        n(1,4,'Steady Nerves',5,'P',1,'Remove Setback/rank from Cool or Skulduggery.',0,1),
+        n(2,1,'Toughened',10,'P',1,'Gain +2 wound threshold.',0,1),
+        n(2,2,'Time to Go',10,'A',0,'1 Destiny: Incidental Move into cover/out of blast.',1,1),
+        n(2,3,'Powerful Blast',10,'P',1,'+1 Blast damage/rank on explosives/grenades.',0,1),
+        n(2,4,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,1,'Enduring',15,'P',1,'Gain +1 soak value.',0,1),
+        n(3,2,'Improved Time to Go',15,'A',0,'Time to Go also lets 1 engaged ally Move.',1,1),
+        n(3,3,'Steady Nerves',15,'P',1,'Remove Setback/rank from Cool or Skulduggery.',0,1),
+        n(3,4,'Rapid Reaction',15,'A',1,'Suffer strain <= ranks for +Successes on Initiative.',0,1),
+        n(4,1,'Improvised Detonation',20,'A',0,'1/session: Hard Mechanics to build explosive.',0,1),
+        n(4,2,'Powerful Blast',20,'P',1,'+1 Blast damage/rank on explosives/grenades.',1,1),
+        n(4,3,'Grit',20,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,4,'Selective Detonation',20,'A',1,'Spend Advantage to exclude 1 Blast target/rank.',0,1),
+        n(5,1,'Imp. Improvised Detonation',25,'P',0,'Improvised Detonation is Average diff & 2x Mech dmg.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Master Grenadier',25,'P',0,'Decrease Blast Advantage cost by 1 (min 1).',1,0),
+        n(5,4,'Selective Detonation',25,'A',1,'Spend Advantage to exclude 1 Blast target/rank.')
+      ],
+      'Hired Gun: Enforcer': [
+        n(1,1,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(1,2,'Intimidating',5,'A',1,'Suffer strain <= ranks to downgrade/upgrade Coercion.',0,1),
+        n(1,3,'Fearsome',5,'P',1,'Engaged foes must make Fear check (diff = ranks).',0,1),
+        n(1,4,'Street Smarts',5,'P',1,'Remove Setback/rank on Streetwise/Underworld.',0,1),
+        n(2,1,'Durable',10,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',0,1),
+        n(2,2,'Stunning Blow',10,'A',0,'Melee checks may deal strain instead of wounds.',1,1),
+        n(2,3,'Natural Enforcer',10,'A',0,'1/session: Re-roll any 1 Coercion or Streetwise.',0,1),
+        n(2,4,'Talk the Talk',10,'A',0,'1 Destiny: Use Underworld/Streetwise for Knowledge.',0,1),
+        n(3,1,'Intimidating',15,'A',1,'Suffer strain <= ranks to downgrade/upgrade Coercion.',0,1),
+        n(3,2,'Defensive Stance',15,'A',1,'Maneuver: Suffer strain <= ranks to upgrade melee defense.',1,1),
+        n(3,3,'Toughened',15,'P',1,'Gain +2 wound threshold.',0,1),
+        n(3,4,'Loom',15,'P',1,'Add Advantage = Coercion to engaged ally social checks.',0,1),
+        n(4,1,'Second Wind',20,'A',1,'1/encounter incidental: heal strain = ranks.',0,1),
+        n(4,2,'Street Smarts',20,'P',1,'Remove Setback/rank on Streetwise/Underworld.',1,1),
+        n(4,3,'Walk the Walk',20,'A',0,'1 Destiny: Add Streetwise dmg to 1 Brawl hit.',0,1),
+        n(4,4,'Intimidating',20,'A',1,'Suffer strain <= ranks to downgrade/upgrade Coercion.',0,1),
+        n(5,1,'Fearsome',25,'P',1,'Engaged foes must make Fear check (diff = ranks).',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Black Market Contacts',25,'A',1,'Reduce illegal item rarity by 1/rank (+50% cost).',1,0),
+        n(5,4,'Fearsome',25,'P',1,'Engaged foes must make Fear check (diff = ranks).')
+      ],
+      'Hired Gun: Heavy': [
+        n(1,1,'Burly',5,'P',1,'Reduce weapon Cumbersome & Enc by ranks (min 1).',0,1),
+        n(1,2,'Barrage',5,'P',1,'+1 dmg/rank with Ranged (Heavy)/Gunnery at Long/Extreme.',0,1),
+        n(1,3,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,4,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(2,1,'Barrage',10,'P',1,'+1 dmg/rank with Ranged (Heavy)/Gunnery at Long/Extreme.',0,1),
+        n(2,2,'Brace',10,'A',1,'Maneuver: Remove environmental Setback/rank.',1,1),
+        n(2,3,'Spare Clip',10,'P',0,'Cannot run out of ammo due to Despair.',0,1),
+        n(2,4,'Durable',10,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',0,1),
+        n(3,1,'Side Step',15,'A',1,'Maneuver: Suffer strain <= ranks to upgrade ranged defense.',0,1),
+        n(3,2,'Burly',15,'P',1,'Reduce weapon Cumbersome & Enc by ranks (min 1).',1,1),
+        n(3,3,'Heroic Fortitude',15,'A',0,'1 Destiny: Ignore Crit effects on Brawn/Agility.',0,1),
+        n(3,4,'Toughened',15,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,1,'Brace',20,'A',1,'Maneuver: Remove environmental Setback/rank.',0,1),
+        n(4,2,'Barrage',20,'P',1,'+1 dmg/rank with Ranged (Heavy)/Gunnery at Long/Extreme.',1,1),
+        n(4,3,'Rain of Death',20,'A',0,'Maneuver: Ignore Auto-fire difficulty increase this turn.',0,1),
+        n(4,4,'Heroic Resilience',20,'A',0,'1 Destiny: Add Resilience to Soak against 1 hit.',0,1),
+        n(5,1,'Burly',25,'P',1,'Reduce weapon Cumbersome & Enc by ranks (min 1).',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Armor Master',25,'P',0,'When wearing armor, increase total Soak by +1.',1,0),
+        n(5,4,'Heavy Hitter',25,'A',0,'1/session: Spend Triumph on Ranged (H)/Gunnery for Breach 1.')
+      ],
+      'Hired Gun: Marauder': [
+        n(1,1,'Toughened',5,'P',1,'Gain +2 wound threshold.',0,1),
+        n(1,2,'Frenzied Attack',5,'A',1,'Suffer strain <= ranks to upgrade Melee/Brawl attack.',0,1),
+        n(1,3,'Feral Strength',5,'P',1,'+1 dmg/rank to one hit of Brawl/Melee attacks.',0,1),
+        n(1,4,'Lethal Blows',5,'P',1,'+10/rank to Critical Injury rolls inflicted.',0,1),
+        n(2,1,'Feral Strength',10,'P',1,'+1 dmg/rank to one hit of Brawl/Melee attacks.',0,1),
+        n(2,2,'Toughened',10,'P',1,'Gain +2 wound threshold.',1,1),
+        n(2,3,'Heroic Fortitude',10,'A',0,'1 Destiny: Ignore Crit effects on Brawn/Agility.',0,1),
+        n(2,4,'Knockdown',10,'P',0,'Spend Triumph on melee hit to knock target prone.',0,1),
+        n(3,1,'Enduring',15,'P',1,'Gain +1 soak value.',0,1),
+        n(3,2,'Lethal Blows',15,'P',1,'+10/rank to Critical Injury rolls inflicted.',1,1),
+        n(3,3,'Toughened',15,'P',1,'Gain +2 wound threshold.',0,1),
+        n(3,4,'Frenzied Attack',15,'A',1,'Suffer strain <= ranks to upgrade Melee/Brawl attack.',0,1),
+        n(4,1,'Toughened',20,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,2,'Feral Strength',20,'P',1,'+1 dmg/rank to one hit of Brawl/Melee attacks.',1,1),
+        n(4,3,'Natural Brawler',20,'A',0,'1/session: Re-roll any 1 Brawl or Melee check.',0,1),
+        n(4,4,'Lethal Blows',20,'P',1,'+10/rank to Critical Injury rolls inflicted.',0,1),
+        n(5,1,'Frenzied Attack',25,'A',1,'Suffer strain <= ranks to upgrade Melee/Brawl attack.',1,0),
+        n(5,2,'Enduring',25,'P',1,'Gain +1 soak value.',1,0),
+        n(5,3,'Defensive Stance',25,'A',1,'Maneuver: Suffer strain <= ranks to upgrade melee defense.',1,0),
+        n(5,4,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).')
+      ],
+      'Hired Gun: Mercenary': [
+        n(1,1,'Command',5,'P',1,'Add Boost/rank to Leadership; targets +Boost vs Fear.',0,1),
+        n(1,2,'Second Wind',5,'A',1,'1/encounter incidental: heal strain = ranks.',0,1),
+        n(1,3,'Point Blank',5,'P',1,'+1 dmg/rank with Ranged at Short/Engaged.',0,1),
+        n(1,4,'Side Step',5,'A',1,'Maneuver: Suffer strain <= ranks to upgrade ranged defense.',0,1),
+        n(2,1,'Second Wind',10,'A',1,'1/encounter incidental: heal strain = ranks.',0,1),
+        n(2,2,'Confidence',10,'P',1,'Decrease Discipline Fear difficulty by 1/rank.',1,1),
+        n(2,3,'Strong Arm',10,'P',0,'Treat thrown weapons as 1 greater range band.',0,1),
+        n(2,4,'Point Blank',10,'P',1,'+1 dmg/rank with Ranged at Short/Engaged.',0,1),
+        n(3,1,'Field Commander',15,'A',0,'Average Leadership: allies = Presence suffer 1 strain for Maneuver.',0,1),
+        n(3,2,'Command',15,'P',1,'Add Boost/rank to Leadership; targets +Boost vs Fear.',1,1),
+        n(3,3,'Natural Marksman',15,'A',0,'1/session: Re-roll any 1 Ranged (Light) or (Heavy).',0,1),
+        n(3,4,'Sniper Shot',15,'A',1,'Maneuver: Increase ranged weapon range +1 band/rank (+1 diff).',0,1),
+        n(4,1,'Imp. Field Commander',20,'P',0,'Field Commander affects 2x Presence; Triumph gives Action.',0,1),
+        n(4,2,'Grit',20,'P',1,'Gain +1 strain threshold.',1,1),
+        n(4,3,'Toughened',20,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,4,'Lethal Blows',20,'P',1,'+10/rank to Critical Injury rolls inflicted.',0,1),
+        n(5,1,'Deadly Accuracy',25,'P',0,'Choose 1 combat skill: add ranks to 1 hit damage.',1,0),
+        n(5,2,'True Aim',25,'A',1,'1/round maneuver: Aim + upgrade combat check/rank.',1,0),
+        n(5,3,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,4,'True Aim',25,'A',1,'1/round maneuver: Aim + upgrade combat check/rank.')
+      ],
+
+      // ==================== SPY ====================
+      'Spy: Courier': [
+        n(1,1,'Indistinguishable',5,'P',1,'Upgrade checks to identify you once/rank.',0,1),
+        n(1,2,'Shortcut',5,'P',1,'Add Boost/rank to chase checks.',0,1),
+        n(1,3,'Well-Traveled',5,'P',0,'Knowledge (Core Worlds) & (Outer Rim) become Career.',0,1),
+        n(1,4,'Pilot Training',5,'P',0,'Piloting (Planetary) & (Space) become Career.',0,1),
+        n(2,1,'Hidden Storage',10,'P',1,'Hidden gear/vehicle storage holding Enc = ranks.',0,1),
+        n(2,2,'Swift',10,'P',0,'Ignore penalties for moving through difficult terrain.',1,1),
+        n(2,3,'Second Wind',10,'A',1,'1/encounter incidental: heal strain = ranks.',0,1),
+        n(2,4,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,1,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,2,'Indistinguishable',15,'P',1,'Upgrade checks to identify you once/rank.',1,1),
+        n(3,3,'Freerunning',15,'A',0,'Suffer 1 strain on Move to reach anywhere in Short range.',0,1),
+        n(3,4,'Shortcut',15,'P',1,'Add Boost/rank to chase checks.',0,1),
+        n(4,1,'Imp. Hidden Storage',20,'P',0,'Store an item within your suitably modified body.',0,1),
+        n(4,2,'Hidden Storage',20,'P',1,'Hidden gear/vehicle storage holding Enc = ranks.',1,1),
+        n(4,3,'Imp. Indistinguishable',20,'P',0,'Extend Indistinguishable to allies = Deception.',0,1),
+        n(4,4,'Second Wind',20,'A',1,'1/encounter incidental: heal strain = ranks.',0,1),
+        n(5,1,'Incite Distraction',25,'A',0,'Average Deception in crowd: foes treat area as difficult.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Lose Them',25,'A',0,'Hard Stealth when chased to add 2 Setback to pursuers.',1,0),
+        n(5,4,'Natural Athlete',25,'A',0,'1/session: Re-roll any 1 Athletics or Coordination.')
+      ],
+      'Spy: Infiltrator': [
+        n(1,1,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,2,'Dodge',5,'A',1,'Incidental: Suffer strain <= ranks to upgrade attack diff.',0,1),
+        n(1,3,'Frenzied Attack',5,'A',1,'Suffer strain <= ranks to upgrade Melee/Brawl attack.',0,1),
+        n(1,4,'Defensive Stance',5,'A',1,'Maneuver: Suffer strain <= ranks to upgrade melee defense.',0,1),
+        n(2,1,'Stunning Blow',10,'A',0,'Melee checks may deal strain instead of wounds.',0,1),
+        n(2,2,'Grit',10,'P',1,'Gain +1 strain threshold.',1,1),
+        n(2,3,'Soft Spot',10,'A',0,'1 Destiny: Add Cunning to 1 successful hit dmg.',0,1),
+        n(2,4,'Jump Up',10,'A',0,'1/round incidental: stand from seated or prone.',0,1),
+        n(3,1,'Knockdown',15,'P',0,'Spend Triumph on melee hit to knock target prone.',0,1),
+        n(3,2,'Frenzied Attack',15,'A',1,'Suffer strain <= ranks to upgrade Melee/Brawl attack.',1,1),
+        n(3,3,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,4,'Dodge',15,'A',1,'Incidental: Suffer strain <= ranks to upgrade attack diff.',0,1),
+        n(4,1,'Natural Brawler',20,'A',0,'1/session: Re-roll any 1 Brawl or Melee check.',0,1),
+        n(4,2,'Toughened',20,'P',1,'Gain +2 wound threshold.',1,1),
+        n(4,3,'Improved Stunning Blow',20,'A',0,'Spend Triumph on Melee/Brawl strain dmg to Stagger.',0,1),
+        n(4,4,'Defensive Stance',20,'A',1,'Maneuver: Suffer strain <= ranks to upgrade melee defense.',0,1),
+        n(5,1,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,2,'Clever Solution',25,'A',0,'1/session: Make 1 skill check using Cunning.',1,0),
+        n(5,3,'Master of Shadows',25,'A',0,'1/round: Suffer 2 strain to reduce Stealth/Skullduggery diff.',1,0),
+        n(5,4,'Natural Rogue',25,'A',0,'1/session: Re-roll any 1 Skulduggery or Stealth.')
+      ],
+      'Spy: Interrogator': [
+        n(1,1,'Intimidating',5,'A',1,'Suffer strain <= ranks to downgrade/upgrade Coercion.',0,1),
+        n(1,2,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,3,'Surgeon',5,'P',1,'Heal +1 extra wound/rank with Medicine.',0,1),
+        n(1,4,"Nobody's Fool",5,'P',1,'Upgrade incoming Charm/Coercion/Deception once/rank.',0,1),
+        n(2,1,'Bad Cop',10,'A',1,'Spend 2 Adv on Deception/Coercion to upgrade ally social.',0,1),
+        n(2,2,'Grit',10,'P',1,'Gain +1 strain threshold.',1,1),
+        n(2,3,'Surgeon',10,'P',1,'Heal +1 extra wound/rank with Medicine.',0,1),
+        n(2,4,'Good Cop',10,'A',1,'Spend 2 Adv on Charm/Neg to upgrade ally social.',0,1),
+        n(3,1,'Resist Questioning',15,'A',0,'Suffer 2 strain to add Setback to opposed social check.',0,1),
+        n(3,2,'Bad Cop',15,'A',1,'Spend 2 Adv on Deception/Coercion to upgrade ally social.',1,1),
+        n(3,3,"Nobody's Fool",15,'P',1,'Upgrade incoming Charm/Coercion/Deception once/rank.',0,1),
+        n(3,4,'Know Their Weakness',15,'A',1,'1/session: Hard Perception to downgrade social diff vs target.',0,1),
+        n(4,1,'Imp. Resist Questioning',20,'A',0,'Use Resist Questioning to protect an ally in Short range.',0,1),
+        n(4,2,'Intimidating',20,'A',1,'Suffer strain <= ranks to downgrade/upgrade Coercion.',1,1),
+        n(4,3,'Know Their Weakness',20,'A',1,'1/session: Hard Perception to downgrade social diff vs target.',0,1),
+        n(4,4,'Imp. Know Their Weakness',20,'P',0,'Extend Know Their Weakness to enemies = Presence.',0,1),
+        n(5,1,'Pressure Point',25,'A',0,'Brawl deals strain + Medicine ranks (ignores Soak).',1,0),
+        n(5,2,'Exhaustive Questioning',25,'A',0,'Social hit vs captive reduces their strain thresh by 2.',1,0),
+        n(5,3,'Made You Talk',25,'A',0,'1/session: Opposed social vs captive for intel bonus.',1,0),
+        n(5,4,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).')
+      ],
+      'Spy: Scout': [
+        n(1,1,'Rapid Recovery',5,'P',1,'Heal +1 extra strain/rank after encounter.',0,1),
+        n(1,2,'Stalker',5,'P',1,'Add Boost/rank to Stealth and Coordination.',0,1),
+        n(1,3,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,4,'Shortcut',5,'P',1,'Add Boost/rank to chase checks.',0,1),
+        n(2,1,'Forager',10,'P',0,'Remove up to 2 Setback & half time foraging.',0,1),
+        n(2,2,'Quick Strike',10,'P',1,'Add Boost/rank vs targets that have not acted yet.',1,1),
+        n(2,3,"Let's Ride",10,'A',0,'1/round incidental: mount/dismount or enter cockpit.',0,1),
+        n(2,4,'Disorient',10,'P',1,'Spend 2 Adv on combat hit to Disorient for ranks rounds.',0,1),
+        n(3,1,'Rapid Recovery',15,'P',1,'Heal +1 extra strain/rank after encounter.',0,1),
+        n(3,2,'Natural Hunter',15,'A',0,'1/session: Re-roll any 1 Perception or Vigilance.',1,1),
+        n(3,3,'Familiar Suns',15,'A',0,'1/session: Hard Knowledge (Outer/Core) for planet info.',0,1),
+        n(3,4,'Shortcut',15,'P',1,'Add Boost/rank to chase checks.',0,1),
+        n(4,1,'Grit',20,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,2,'Heightened Awareness',20,'P',0,'Allies in Close +Boost (Engaged +2 Boost) to Perc/Vig.',1,1),
+        n(4,3,'Toughened',20,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,4,'Quick Strike',20,'P',1,'Add Boost/rank vs targets that have not acted yet.',0,1),
+        n(5,1,'Utility Belt',25,'A',0,'1 Destiny: Produce undocumented item/weapon from belt.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Stalker',25,'P',1,'Add Boost/rank to Stealth and Coordination.',1,0),
+        n(5,4,'Disorient',25,'P',1,'Spend 2 Adv on combat hit to Disorient for ranks rounds.')
+      ],
+      'Spy: Sleeper Agent': [
+        n(1,1,'Codebreaker',5,'P',1,'Remove Setback/rank & -1 diff breaking codes.',0,1),
+        n(1,2,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,3,'Cunning Persona',5,'A',0,'Suffer 2 strain to use Cunning for a Charm check.',0,1),
+        n(1,4,'Well Rounded',5,'P',0,'Choose any 2 skills to become Career skills.',0,1),
+        n(2,1,'Toughened',10,'P',1,'Gain +2 wound threshold.',0,1),
+        n(2,2,'Bypass Security',10,'P',1,'Remove Setback/rank disabling security/locks.',1,1),
+        n(2,3,'Convincing Demeanor',10,'P',1,'Remove Setback/rank from Deception or Skulduggery.',0,1),
+        n(2,4,'Creative Killer',10,'P',0,'Reduce improvised weapon Crit rating by 2 (min 1).',0,1),
+        n(3,1,'Analyze Data',15,'A',0,'1/session: Average Knowledge (Warfare) on captured data.',0,1),
+        n(3,2,'Codebreaker',15,'P',1,'Remove Setback/rank & -1 diff breaking codes.',1,1),
+        n(3,3,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,4,'Convincing Demeanor',15,'P',1,'Remove Setback/rank from Deception or Skulduggery.',0,1),
+        n(4,1,'Grit',20,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,2,'Bypass Security',20,'P',1,'Remove Setback/rank disabling security/locks.',1,1),
+        n(4,3,'Durable',20,'P',1,'Reduce Critical Injury suffered by 10/rank (min 1).',0,1),
+        n(4,4,'A Step Ahead',20,'A',0,'1/session: Suffer 2 strain for +1 Cunning for encounter.',0,1),
+        n(5,1,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,2,'Inside Person',25,'A',0,'1/session: 1 Destiny to be undercover in enemy base.',1,0),
+        n(5,3,'Natural Charmer',25,'A',0,'1/session: Re-roll any 1 Charm or Deception.',1,0),
+        n(5,4,'Inside Knowledge',25,'A',0,'1/session: Hard Skulduggery to find stashed item.')
+      ],
+      'Spy: Slicer': [
+        n(1,1,'Codebreaker',5,'P',1,'Remove Setback/rank & -1 diff breaking codes.',0,1),
+        n(1,2,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,3,'Technical Aptitude',5,'P',1,'Reduce computer task time by 25%/rank.',0,1),
+        n(1,4,'Bypass Security',5,'P',1,'Remove Setback/rank disabling security/locks.',0,1),
+        n(2,1,'Defensive Slicing',10,'P',1,'Add Setback/rank to opponents slicing your systems.',0,1),
+        n(2,2,'Technical Aptitude',10,'P',1,'Reduce computer task time by 25%/rank.',1,1),
+        n(2,3,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,4,'Bypass Security',10,'P',1,'Remove Setback/rank disabling security/locks.',0,1),
+        n(3,1,'Natural Programmer',15,'A',0,'1/session: Re-roll any 1 Computers or Astrogation.',0,1),
+        n(3,2,'Bypass Security',15,'P',1,'Remove Setback/rank disabling security/locks.',1,1),
+        n(3,3,'Defensive Slicing',15,'P',1,'Add Setback/rank to opponents slicing your systems.',0,1),
+        n(3,4,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,1,'Defensive Slicing',20,'P',1,'Add Setback/rank to opponents slicing your systems.',0,1),
+        n(4,2,'Improved Def. Slicing',20,'P',0,'Defensive Slicing upgrades opponent difficulty instead.',1,1),
+        n(4,3,'Codebreaker',20,'P',1,'Remove Setback/rank & -1 diff breaking codes.',0,1),
+        n(4,4,'Resolve',20,'P',1,'Suffer 1 less involuntary strain/rank (min 1).',0,1),
+        n(5,1,'Skilled Slicer',25,'A',0,'Spend Triumph on Computers for checks as maneuvers.',1,0),
+        n(5,2,'Master Slicer',25,'A',0,'1/round: Suffer 2 strain to reduce Computers diff by 1.',1,0),
+        n(5,3,'Mental Fortress',25,'A',0,'1 Destiny: Ignore Crit effects on Int/Cun for encounter.',1,0),
+        n(5,4,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).')
+      ],
+
+      // ==================== DIPLOMAT ====================
+      'Diplomat: Advocate': [
+        n(1,1,'Plausible Deniability',5,'P',1,'Remove Setback/rank from Coercion and Deception.',0,1),
+        n(1,2,"Nobody's Fool",5,'P',1,'Upgrade incoming Charm/Coercion/Deception once/rank.',0,1),
+        n(1,3,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,4,'Confidence',5,'P',1,'Decrease Discipline Fear difficulty by 1/rank.',0,1),
+        n(2,1,'Discredit',10,'A',0,'1/encounter: Hard Deception to upgrade foe social checks.',0,1),
+        n(2,2,'Plausible Deniability',10,'P',1,'Remove Setback/rank from Coercion and Deception.',1,1),
+        n(2,3,'Supporting Evidence',10,'P',1,'Add automatic Advantage/rank when assisting social checks.',0,1),
+        n(2,4,"Nobody's Fool",10,'P',1,'Upgrade incoming Charm/Coercion/Deception once/rank.',0,1),
+        n(3,1,'Twisted Words',15,'A',0,'Suffer 1 strain when foe gets Threat/Despair to inflict strain.',0,1),
+        n(3,2,'Imp. Plausible Den.',15,'A',0,'Hard Coercion to convince bystanders to depart.',1,1),
+        n(3,3,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,4,'Encouraging Words',15,'A',0,'Suffer 1 strain after engaged ally fails to assist next check.',0,1),
+        n(4,1,'Plausible Deniability',20,'P',1,'Remove Setback/rank from Coercion and Deception.',0,1),
+        n(4,2,'Grit',20,'P',1,'Gain +1 strain threshold.',1,1),
+        n(4,3,'Supporting Evidence',20,'P',1,'Add automatic Advantage/rank when assisting social checks.',0,1),
+        n(4,4,'Grit',20,'P',1,'Gain +1 strain threshold.',0,1),
+        n(5,1,'Blackmail',25,'A',0,'1 Destiny: Convince NPC exceeding strain to do 1 task.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Interjection',25,'A',0,'Suffer 3 strain + Average Vigilance to alter social check.',1,0),
+        n(5,4,'Contingency Plan',25,'A',0,'1 Destiny: Recover strain equal to Cunning.')
+      ],
+      'Diplomat: Agitator': [
+        n(1,1,'Plausible Deniability',5,'P',1,'Remove Setback/rank from Coercion and Deception.',0,1),
+        n(1,2,"Nobody's Fool",5,'P',1,'Upgrade incoming Charm/Coercion/Deception once/rank.',0,1),
+        n(1,3,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,4,'Intimidating',5,'A',1,'Suffer strain <= ranks to downgrade/upgrade Coercion.',0,1),
+        n(2,1,'Street Smarts',10,'P',1,'Remove Setback/rank on Streetwise/Underworld.',0,1),
+        n(2,2,'Street Smarts',10,'P',1,'Remove Setback/rank on Streetwise/Underworld.',1,1),
+        n(2,3,'Convincing Demeanor',10,'P',1,'Remove Setback/rank from Deception or Skulduggery.',0,1),
+        n(2,4,'Intimidating',10,'A',1,'Suffer strain <= ranks to downgrade/upgrade Coercion.',0,1),
+        n(3,1,'Convincing Demeanor',15,'P',1,'Remove Setback/rank from Deception or Skulduggery.',0,1),
+        n(3,2,'Plausible Deniability',15,'P',1,'Remove Setback/rank from Coercion and Deception.',1,1),
+        n(3,3,'Scathing Tirade',15,'A',0,'Average Coercion to inflict strain on enemies in Close.',0,1),
+        n(3,4,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,1,'Natural Enforcer',20,'A',0,'1/session: Re-roll any 1 Coercion or Streetwise.',0,1),
+        n(4,2,"Nobody's Fool",20,'P',1,'Upgrade incoming Charm/Coercion/Deception once/rank.',1,1),
+        n(4,3,'Imp. Scathing Tirade',20,'P',0,'Scathing Tirade victims suffer Setback for Coercion rounds.',0,1),
+        n(4,4,'Intimidating',20,'A',1,'Suffer strain <= ranks to downgrade/upgrade Coercion.',0,1),
+        n(5,1,'Intimidating',25,'A',1,'Suffer strain <= ranks to downgrade/upgrade Coercion.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Sup. Scathing Tirade',25,'A',0,'Suffer 1 strain to perform Scathing Tirade as maneuver.',1,0),
+        n(5,4,'Incite Rebellion',25,'A',0,'1/session: Hard Coercion to turn beings rebellious.')
+      ],
+      'Diplomat: Ambassador': [
+        n(1,1,'Indistinguishable',5,'P',1,'Upgrade checks to identify you once/rank.',0,1),
+        n(1,2,'Kill with Kindness',5,'P',1,'Remove Setback/rank from Charm and Leadership.',0,1),
+        n(1,3,"Nobody's Fool",5,'P',1,'Upgrade incoming Charm/Coercion/Deception once/rank.',0,1),
+        n(1,4,'Confidence',5,'P',1,'Decrease Discipline Fear difficulty by 1/rank.',0,1),
+        n(2,1,'Indistinguishable',10,'P',1,'Upgrade checks to identify you once/rank.',0,1),
+        n(2,2,'Grit',10,'P',1,'Gain +1 strain threshold.',1,1),
+        n(2,3,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,4,'Dodge',10,'A',1,'Incidental: Suffer strain <= ranks to upgrade attack diff.',0,1),
+        n(3,1,'Kill with Kindness',15,'P',1,'Remove Setback/rank from Charm and Leadership.',0,1),
+        n(3,2,'Inspiring Rhetoric',15,'A',0,'Average Leadership to heal ally strain in Close range.',1,1),
+        n(3,3,'Steely Nerves',15,'A',0,'1 Destiny: Ignore Crit effects on Will/Presence.',0,1),
+        n(3,4,'Confidence',15,'P',1,'Decrease Discipline Fear difficulty by 1/rank.',0,1),
+        n(4,1,'Imp. Inspiring Rhetoric',20,'P',0,'Inspiring Rhetoric allies gain Boost for Leadership rounds.',0,1),
+        n(4,2,'Intense Presence',20,'A',0,'1 Destiny: Recover strain equal to Presence.',1,1),
+        n(4,3,'Works Like a Charm',20,'A',0,'1/session: Make any skill check using Presence.',0,1),
+        n(4,4,'Dodge',20,'A',1,'Incidental: Suffer strain <= ranks to upgrade attack diff.',0,1),
+        n(5,1,'Sup. Inspiring Rhetoric',25,'A',0,'Suffer 1 strain to use Inspiring Rhetoric as maneuver.',1,0),
+        n(5,2,'Natural Charmer',25,'A',0,'1/session: Re-roll any 1 Charm or Deception.',1,0),
+        n(5,3,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,4,'Sixth Sense',25,'P',0,'Gain +1 ranged defense.')
+      ],
+      'Diplomat: Analyst': [
+        n(1,1,'Researcher',5,'P',1,'Remove Setback/rank on Knowledge; half research time.',0,1),
+        n(1,2,'Knowledge Spec.',5,'A',1,'Spend Triumph on chosen Knowledge for +Successes = ranks.',0,1),
+        n(1,3,'Codebreaker',5,'P',1,'Remove Setback/rank & -1 diff breaking codes.',0,1),
+        n(1,4,'Technical Aptitude',5,'P',1,'Reduce computer task time by 25%/rank.',0,1),
+        n(2,1,'Valuable Facts',10,'A',0,'1/encounter: Average Knowledge to add Triumph to ally.',0,1),
+        n(2,2,'Researcher',10,'P',1,'Remove Setback/rank on Knowledge; half research time.',1,1),
+        n(2,3,'Supporting Evidence',10,'P',1,'Add automatic Advantage/rank when assisting social checks.',0,1),
+        n(2,4,'Grit',10,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,1,'Knowledge Spec.',15,'A',1,'Spend Triumph on chosen Knowledge for +Successes = ranks.',0,1),
+        n(3,2,'Improved Researcher',15,'P',0,'Successful Knowledge gives Advantage/rank until next turn.',1,1),
+        n(3,3,'Codebreaker',15,'P',1,'Remove Setback/rank & -1 diff breaking codes.',0,1),
+        n(3,4,'Encoded Communique',15,'P',0,'Upgrade checks to decrypt your messages = Computers.',0,1),
+        n(4,1,'Grit',20,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,2,'Know-It-All',20,'A',0,'1/session: Recall an important fact as if Destiny spent.',1,1),
+        n(4,3,'Knowledge Spec.',20,'A',1,'Spend Triumph on chosen Knowledge for +Successes = ranks.',0,1),
+        n(4,4,'Natural Programmer',20,'A',0,'1/session: Re-roll any 1 Computers or Astrogation.',0,1),
+        n(5,1,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,2,'Knowledge Spec.',25,'A',1,'Spend Triumph on chosen Knowledge for +Successes = ranks.',1,0),
+        n(5,3,'Thorough Assessment',25,'A',0,'1/session: Hard Knowledge to distribute Boost = Successes.',1,0),
+        n(5,4,'Stroke of Genius',25,'A',0,'1/session: Make any skill check using Intellect.')
+      ],
+      'Diplomat: Propagandist': [
+        n(1,1,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(1,2,'Positive Spin',5,'P',1,'Whenever Duty increases, +1 extra Duty/rank.',0,1),
+        n(1,3,'In the Know',5,'P',1,'Remove Setback/rank gathering info/news.',0,1),
+        n(1,4,'Cutting Question',5,'A',0,'1/encounter: Use Deception instead of Coercion.',0,1),
+        n(2,1,'In the Know',10,'P',1,'Remove Setback/rank gathering info/news.',0,1),
+        n(2,2,'Imp. Positive Spin',10,'A',0,'1/session: Daunting Charm to trigger a PC Duty.',1,1),
+        n(2,3,'Positive Spin',10,'P',1,'Whenever Duty increases, +1 extra Duty/rank.',0,1),
+        n(2,4,'Toughened',10,'P',1,'Gain +2 wound threshold.',0,1),
+        n(3,1,'Bad Press',15,'A',0,'1/session: Hard Deception to reduce org wound thresh.',0,1),
+        n(3,2,'Well Rounded',15,'P',0,'Choose any 2 skills to become Career skills.',1,1),
+        n(3,3,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,4,'Confidence',15,'P',1,'Decrease Discipline Fear difficulty by 1/rank.',0,1),
+        n(4,1,'Toughened',20,'P',1,'Gain +2 wound threshold.',0,1),
+        n(4,2,'Confidence',20,'P',1,'Decrease Discipline Fear difficulty by 1/rank.',1,1),
+        n(4,3,'Dodge',20,'A',1,'Incidental: Suffer strain <= ranks to upgrade attack diff.',0,1),
+        n(4,4,'Informant',20,'A',0,'1/session: Reveal a contact on a chosen subject.',0,1),
+        n(5,1,'Positive Spin',25,'P',1,'Whenever Duty increases, +1 extra Duty/rank.',1,0),
+        n(5,2,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,3,'Imp. In the Know',25,'A',0,'1/session: Opposed Deception to plant false intel.',1,0),
+        n(5,4,'In the Know',25,'P',1,'Remove Setback/rank gathering info/news.')
+      ],
+      'Diplomat: Quartermaster': [
+        n(1,1,'Know Somebody',5,'A',1,'1/session: Reduce legal item rarity by 1/rank.',0,1),
+        n(1,2,'Smooth Talker',5,'A',1,'Spend Triumph on chosen social skill for +Successes.',0,1),
+        n(1,3,'Wheel and Deal',5,'P',1,'Gain 10% more credits/rank when selling legally.',0,1),
+        n(1,4,'Grit',5,'P',1,'Gain +1 strain threshold.',0,1),
+        n(2,1,'Smooth Talker',10,'A',1,'Spend Triumph on chosen social skill for +Successes.',0,1),
+        n(2,2,'Greased Palms',10,'A',1,'Spend 50 credits/rank to upgrade social check.',1,1),
+        n(2,3,'Master Merchant',10,'A',0,'Suffer 2 strain to buy -25%, sell +25%, or shift Obligation.',0,1),
+        n(2,4,'Toughened',10,'P',1,'Gain +2 wound threshold.',0,1),
+        n(3,1,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(3,2,'Wheel and Deal',15,'P',1,'Gain 10% more credits/rank when selling legally.',1,1),
+        n(3,3,'Bought Info',15,'A',0,'Spend 50x diff credits to pass Knowledge check with 1 Suc.',0,1),
+        n(3,4,'Grit',15,'P',1,'Gain +1 strain threshold.',0,1),
+        n(4,1,'Know Somebody',20,'A',1,'1/session: Reduce legal item rarity by 1/rank.',0,1),
+        n(4,2,'Sound Investments',20,'P',1,'Gain 100 credits/rank at start of each session.',1,1),
+        n(4,3,'Sound Investments',20,'P',1,'Gain 100 credits/rank at start of each session.',0,1),
+        n(4,4,'Intense Focus',20,'A',0,'Maneuver: Suffer 1 strain to upgrade next skill check.',0,1),
+        n(5,1,'Dedication',25,'P',0,'Gain +1 to a single characteristic (max 6).',1,0),
+        n(5,2,'Natural Negotiator',25,'A',0,'1/session: Re-roll any 1 Cool or Negotiation.',1,0),
+        n(5,3,'Superior Reflexes',25,'P',0,'Gain +1 melee defense.',1,0),
+        n(5,4,'Toughened',25,'P',1,'Gain +2 wound threshold.')
+      ]
+    };
+
+    // All 12 Signature Abilities (2 per Career)
+    const SIGNATURE_ABILITIES = {
+      'Engineer: The Harder They Fall': {
+        career: 'Engineer',
+        base: { id: 'sig_base', name: 'The Harder They Fall', cost: 30, desc: '1/session incidental: Spend 2 Destiny + Hard Mechanics. Hits vs vehicles, structures, or droids automatically trigger Critical Hit/Injury.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Increase Number', cost: 10, desc: 'Extends to allies in Medium range = ranks.' },
+          { id: 'sig_r1c2', name: 'Change Skill', cost: 10, desc: 'Activate using Knowledge (Education) or (Warfare).' },
+          { id: 'sig_r1c3', name: 'Increase Number', cost: 10, desc: 'Extends to allies in Medium range = ranks.' },
+          { id: 'sig_r1c4', name: 'Ignore Defenses', cost: 10, desc: 'Ignore 1 point of defense rating/rank.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Ignore Defenses', cost: 15, desc: 'Ignore 1 point of defense rating/rank.' },
+          { id: 'sig_r2c2', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c3', name: 'Reduce Difficulty', cost: 15, desc: 'Activation check is Average instead of Hard.' },
+          { id: 'sig_r2c4', name: 'Frequency', cost: 15, desc: 'Can be used 1 additional time per session.' }
+        ]
+      },
+      'Engineer: Unmatched Ingenuity': {
+        career: 'Engineer',
+        base: { id: 'sig_base', name: 'Unmatched Ingenuity', cost: 30, desc: '1/session action: Spend 2 Destiny + Hard Mechanics to add 1 item quality (rating 1) to held/operated item for 2 rounds or 10 min.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Add Boost', cost: 10, desc: 'Add Boost/upgrade to activation check.' },
+          { id: 'sig_r1c2', name: 'Duration', cost: 10, desc: 'Lasts +1 additional round/upgrade.' },
+          { id: 'sig_r1c3', name: 'Add Boost', cost: 10, desc: 'Add Boost/upgrade to activation check.' },
+          { id: 'sig_r1c4', name: 'Duration', cost: 10, desc: 'Lasts +1 additional round/upgrade.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Quality (Breach)', cost: 15, desc: 'May apply Breach quality to item/weapon.' },
+          { id: 'sig_r2c2', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c3', name: 'Reduce Difficulty', cost: 15, desc: 'Activation check is Average instead of Hard.' },
+          { id: 'sig_r2c4', name: 'Quality (Concussive)', cost: 15, desc: 'May apply Concussive quality to item/weapon.' }
+        ]
+      },
+      'Technician: Inventive Creation': {
+        career: 'Technician',
+        base: { id: 'sig_base', name: 'Inventive Creation', cost: 30, desc: '1/session action: Spend 2 Destiny + Daunting Mechanics to build a temporary item (Rarity <= 5) for the encounter.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Reduce Setback', cost: 10, desc: 'Remove Setback from activation check.' },
+          { id: 'sig_r1c2', name: 'Increase Rarity', cost: 10, desc: 'Increase max item rarity by +1.' },
+          { id: 'sig_r1c3', name: 'Reduce Setback', cost: 10, desc: 'Remove Setback from activation check.' },
+          { id: 'sig_r1c4', name: 'Increase Rarity', cost: 10, desc: 'Increase max item rarity by +1.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Reduce Difficulty', cost: 15, desc: 'Activation check is Hard instead of Daunting.' },
+          { id: 'sig_r2c2', name: 'Increase Rarity', cost: 15, desc: 'Increase max item rarity by +1.' },
+          { id: 'sig_r2c3', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c4', name: 'Change Scale', cost: 15, desc: 'May create a Silhouette <= 2 vehicle.' }
+        ]
+      },
+      'Technician: Unmatched Calibration': {
+        career: 'Technician',
+        base: { id: 'sig_base', name: 'Unmatched Calibration', cost: 30, desc: '1/session incidental: Spend 2 Destiny to reroll up to 2 dice in your dice pool (not Force dice).' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Remove Setback', cost: 10, desc: 'May remove Setback instead of rerolling it.' },
+          { id: 'sig_r1c2', name: 'Increase Number', cost: 10, desc: 'Affects +1 additional die/upgrade.' },
+          { id: 'sig_r1c3', name: 'Frequency', cost: 10, desc: 'Use +1 additional time per session.' },
+          { id: 'sig_r1c4', name: 'Increase Number', cost: 10, desc: 'Affects +1 additional die/upgrade.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c2', name: 'Minimize Risk', cost: 15, desc: 'Downgrade 1 Challenge die to Difficulty.' },
+          { id: 'sig_r2c3', name: 'Optimization', cost: 15, desc: 'Upgrade 1 Ability die to Proficiency.' },
+          { id: 'sig_r2c4', name: 'Shared Acumen', cost: 15, desc: 'May also use on willing ally in Short range.' }
+        ]
+      },
+      'Ace: This One Is Mine': {
+        career: 'Ace',
+        base: { id: 'sig_base', name: 'This One Is Mine', cost: 30, desc: '1/session piloting: Spend 2 Destiny to lock equal-silhouette enemy ship in a 2-round exclusive duel.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Change Silhouette', cost: 10, desc: 'Target ships +/- 1 silhouette.' },
+          { id: 'sig_r1c2', name: 'Duration', cost: 10, desc: 'Lasts +1 additional round.' },
+          { id: 'sig_r1c3', name: 'Duration', cost: 10, desc: 'Lasts +1 additional round.' },
+          { id: 'sig_r1c4', name: 'Evasion', cost: 10, desc: 'Upgrade all incoming attacks once.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Change Silhouette', cost: 15, desc: 'Target ships +/- 1 silhouette.' },
+          { id: 'sig_r2c2', name: 'Frequency', cost: 15, desc: 'Use twice per game session.' },
+          { id: 'sig_r2c3', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c4', name: 'Evasion', cost: 15, desc: 'Upgrade all incoming attacks once.' }
+        ]
+      },
+      'Ace: Unmatched Survivability': {
+        career: 'Ace',
+        base: { id: 'sig_base', name: 'Unmatched Survivability', cost: 30, desc: '1/session incidental: Spend 2 Destiny when crippled (Sil <= 3) to operate normally for 3 rounds.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Change Silhouette', cost: 10, desc: 'Affects ships with +1 greater silhouette.' },
+          { id: 'sig_r1c2', name: 'Frequency', cost: 10, desc: 'Use twice per game session.' },
+          { id: 'sig_r1c3', name: 'Durability', cost: 10, desc: 'Reduce Critical Hits suffered by 10.' },
+          { id: 'sig_r1c4', name: 'Durability', cost: 10, desc: 'Reduce Critical Hits suffered by 10.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Change Silhouette', cost: 15, desc: 'Affects ships with +1 greater silhouette.' },
+          { id: 'sig_r2c2', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c3', name: 'Duration', cost: 15, desc: 'Lasts until end of encounter.' },
+          { id: 'sig_r2c4', name: 'Reinforcement', cost: 15, desc: 'Incoming weapon Crit ratings count as +1 higher.' }
+        ]
+      },
+      'Hired Gun: Last One Standing': {
+        career: 'Hired Gun',
+        base: { id: 'sig_base', name: 'Last One Standing', cost: 30, desc: '1/session: Spend 2 Destiny + Hard Resilience, skip next turn to eliminate all enemy minions in encounter.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Reduced Setback', cost: 10, desc: 'Remove Setback from activation check.' },
+          { id: 'sig_r1c2', name: 'Add Boost', cost: 10, desc: 'Add Boost to activation check.' },
+          { id: 'sig_r1c3', name: 'Reduced Setback', cost: 10, desc: 'Remove Setback from activation check.' },
+          { id: 'sig_r1c4', name: 'Add Boost', cost: 10, desc: 'Add Boost to activation check.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Reduce Difficulty', cost: 15, desc: 'Activation check is Average instead of Hard.' },
+          { id: 'sig_r2c2', name: 'Increase Effect', cost: 15, desc: 'Eliminate +1 Rival in addition to minions.' },
+          { id: 'sig_r2c3', name: 'Increase Effect', cost: 15, desc: 'Eliminate +1 Rival in addition to minions.' },
+          { id: 'sig_r2c4', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' }
+        ]
+      },
+      'Hired Gun: Unmatched Protection': {
+        career: 'Hired Gun',
+        base: { id: 'sig_base', name: 'Unmatched Protection', cost: 30, desc: '1/session incidental: Spend 2 Destiny to halve damage of 1 hit/round before Soak for 3 rounds.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Duration', cost: 10, desc: 'Lasts +1 additional round.' },
+          { id: 'sig_r1c2', name: 'Duration', cost: 10, desc: 'Lasts +1 additional round.' },
+          { id: 'sig_r1c3', name: 'Soak', cost: 10, desc: 'Gain +1 Soak while active.' },
+          { id: 'sig_r1c4', name: 'Protect Ally', cost: 10, desc: '1/session: Take hit meant for engaged ally.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Duration', cost: 15, desc: 'Lasts +1 additional round.' },
+          { id: 'sig_r2c2', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c3', name: 'Additional Reduction', cost: 15, desc: 'Halve damage of +1 additional hit/round.' },
+          { id: 'sig_r2c4', name: 'Additional Reduction', cost: 15, desc: 'Halve damage of +1 additional hit/round.' }
+        ]
+      },
+      'Spy: Counterespionage': {
+        career: 'Spy',
+        base: { id: 'sig_base', name: 'Counterespionage', cost: 30, desc: '1/session: Spend 2 Destiny + Opposed Knowledge (Warfare) vs Deception to utterly foil an enemy spy plot.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Add Boost', cost: 10, desc: 'Add Boost to activation check.' },
+          { id: 'sig_r1c2', name: 'Change Skill', cost: 10, desc: 'Use Charm instead of Knowledge (Warfare).' },
+          { id: 'sig_r1c3', name: 'Reduce Setback', cost: 10, desc: 'Remove Setback from activation check.' },
+          { id: 'sig_r1c4', name: 'Change Skill', cost: 10, desc: 'Use Negotiation instead of Knowledge (Warfare).' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c2', name: 'Reduce Setback', cost: 15, desc: 'Remove Setback from activation check.' },
+          { id: 'sig_r2c3', name: 'Add Boost', cost: 15, desc: 'Add Boost to activation check.' },
+          { id: 'sig_r2c4', name: 'Turn Agent', cost: 15, desc: 'Spend Triumph to turn enemy agent into double agent.' }
+        ]
+      },
+      'Spy: Unmatched Tradecraft': {
+        career: 'Spy',
+        base: { id: 'sig_base', name: 'Unmatched Tradecraft', cost: 30, desc: '1/session incidental: Spend 2 Destiny after rolling Deception to remove 1 Difficulty die from the pool.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Increase Effect', cost: 10, desc: 'May also remove Setback dice.' },
+          { id: 'sig_r1c2', name: 'Increase Number', cost: 10, desc: 'Remove +1 additional die/upgrade.' },
+          { id: 'sig_r1c3', name: 'Change Skill', cost: 10, desc: 'Use with Stealth instead of Deception.' },
+          { id: 'sig_r1c4', name: 'Change Skill', cost: 10, desc: 'Use with Skulduggery instead of Deception.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Increase Effect', cost: 15, desc: 'May also remove Challenge dice.' },
+          { id: 'sig_r2c2', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c3', name: 'Frequency', cost: 15, desc: 'Use +1 additional time per session.' },
+          { id: 'sig_r2c4', name: 'Increase Number', cost: 15, desc: 'Remove +1 additional die/upgrade.' }
+        ]
+      },
+      'Diplomat: Diplomatic Solution': {
+        career: 'Diplomat',
+        base: { id: 'sig_base', name: 'Diplomatic Solution', cost: 30, desc: '1/session: Spend 2 Destiny + Daunting Charm at start of combat to turn it into a social encounter.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Change Skill', cost: 10, desc: 'Use Coercion instead of Charm.' },
+          { id: 'sig_r1c2', name: 'Reduce Setback', cost: 10, desc: 'Remove Setback from activation check.' },
+          { id: 'sig_r1c3', name: 'Boost Allies', cost: 10, desc: 'Friendly characters gain Boost on social checks.' },
+          { id: 'sig_r1c4', name: 'Change Skill', cost: 10, desc: 'Use Leadership instead of Charm.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Activation', cost: 15, desc: 'Activate at start of any combat turn.' },
+          { id: 'sig_r2c2', name: 'Reduce Difficulty', cost: 15, desc: 'Activation check is Hard instead of Daunting.' },
+          { id: 'sig_r2c3', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c4', name: 'Boost Allies', cost: 15, desc: 'Friendly characters gain Boost on social checks.' }
+        ]
+      },
+      'Diplomat: Unmatched Insight': {
+        career: 'Diplomat',
+        base: { id: 'sig_base', name: 'Unmatched Insight', cost: 30, desc: '1/session: Spend 2 Destiny to immediately learn emotional states & basic histories of up to 3 participants.' },
+        r1: [
+          { id: 'sig_r1c1', name: 'Discern Motives', cost: 10, desc: 'Realize motivations of each participant.' },
+          { id: 'sig_r1c2', name: 'Increase Number', cost: 10, desc: 'Affects +2 additional participants.' },
+          { id: 'sig_r1c3', name: 'Increase Number', cost: 10, desc: 'Affects +2 additional participants.' },
+          { id: 'sig_r1c4', name: 'Frequency', cost: 10, desc: 'Use twice per game session.' }
+        ],
+        r2: [
+          { id: 'sig_r2c1', name: 'Leverage', cost: 15, desc: 'Upgrade all social checks vs 1 chosen target.' },
+          { id: 'sig_r2c2', name: 'Destiny', cost: 15, desc: 'Costs 1 Destiny Point instead of 2.' },
+          { id: 'sig_r2c3', name: 'Leverage', cost: 15, desc: 'Upgrade all social checks vs 1 chosen target.' },
+          { id: 'sig_r2c4', name: 'Secret', cost: 15, desc: 'Notice 1 important detail a target wants concealed.' }
+        ]
+      }
+    };
+
+    const BASE_SKILLS = [
+      { id: 'athletics', name: 'Athletics', char: 'Brawn', career: true, rank: 1 },
+      { id: 'brawl', name: 'Brawl', char: 'Brawn', career: true, rank: 1 },
+      { id: 'melee', name: 'Melee', char: 'Brawn', career: false, rank: 0 },
+      { id: 'resilience', name: 'Resilience', char: 'Brawn', career: false, rank: 0 },
+
+      { id: 'coordination', name: 'Coordination', char: 'Agility', career: false, rank: 0 },
+      { id: 'gunnery', name: 'Gunnery', char: 'Agility', career: true, rank: 0 },
+      { id: 'piloting_p', name: 'Piloting (Planetary)', char: 'Agility', career: false, rank: 0 },
+      { id: 'piloting_s', name: 'Piloting (Space)', char: 'Agility', career: true, rank: 2 },
+      { id: 'ranged_l', name: 'Ranged (Light)', char: 'Agility', career: true, rank: 1 },
+      { id: 'ranged_h', name: 'Ranged (Heavy)', char: 'Agility', career: true, rank: 0 },
+      { id: 'stealth', name: 'Stealth', char: 'Agility', career: false, rank: 0 },
+
+      { id: 'astrogation', name: 'Astrogation', char: 'Intellect', career: false, rank: 0 },
+      { id: 'computers', name: 'Computers', char: 'Intellect', career: true, rank: 1 },
+      { id: 'core_worlds', name: 'Core Worlds', char: 'Intellect', career: false, rank: 0 },
+      { id: 'education', name: 'Education', char: 'Intellect', career: true, rank: 1 },
+      { id: 'lore', name: 'Lore', char: 'Intellect', career: false, rank: 0 },
+      { id: 'mechanics', name: 'Mechanics', char: 'Intellect', career: true, rank: 2 },
+      { id: 'medicine', name: 'Medicine', char: 'Intellect', career: false, rank: 0 },
+      { id: 'outer_rim', name: 'Outer Rim', char: 'Intellect', career: false, rank: 0 },
+      { id: 'underworld', name: 'Underworld', char: 'Intellect', career: false, rank: 0 },
+
+      { id: 'deception', name: 'Deception', char: 'Cunning', career: false, rank: 0 },
+      { id: 'perception', name: 'Perception', char: 'Cunning', career: true, rank: 1 },
+      { id: 'skulduggery', name: 'Skulduggery', char: 'Cunning', career: true, rank: 1 },
+      { id: 'streetwise', name: 'Streetwise', char: 'Cunning', career: false, rank: 0 },
+      { id: 'survival', name: 'Survival', char: 'Cunning', career: false, rank: 0 },
+
+      { id: 'coercion', name: 'Coercion', char: 'Willpower', career: false, rank: 0 },
+      { id: 'discipline', name: 'Discipline', char: 'Willpower', career: false, rank: 0 },
+      { id: 'vigilance', name: 'Vigilance', char: 'Willpower', career: true, rank: 1 },
+
+      { id: 'charm', name: 'Charm', char: 'Presence', career: false, rank: 0 },
+      { id: 'cool', name: 'Cool', char: 'Presence', career: false, rank: 0 },
+      { id: 'leadership', name: 'Leadership', char: 'Presence', career: false, rank: 0 },
+      { id: 'negotiation', name: 'Negotiation', char: 'Presence', career: false, rank: 0 }
+    ];
+
+    function createEnjiDefault() {
+      return {
+        id: 'enji_nero',
+        name: "Enji Nero'",
+        alias: "Enj",
+        species: "Verpine",
+        career: "Engineer",
+        gender: "Male-Oriented",
+        age: "21",
+        heightWeight: "192 cm / 135 kg",
+        bodyType: "Carapace",
+        bodyColor: "Emerald",
+        eyeColor: "Red",
+        quirks: "Jumpy",
+        features: "Longer tendrils",
+        portrait: "",
+        speciesTraits: "• Microvision: Add a Boost die to Perception checks when closely examining an object.\n• Radio-wave Communication: Silently communicate with other Verpine & tuned comlinks within 100 km.\n• Starting Skill: Begin with 1 rank in Mechanics.",
+        characteristics: { Brawn: 2, Agility: 3, Intellect: 4, Cunning: 1, Willpower: 2, Presence: 1 },
+        woundsThreshold: 11,
+        woundsCurrent: 11,
+        strainThreshold: 14,
+        strainCurrent: 14,
+        soak: 4,
+        defense: 0,
+        encThreshold: '',
+        xpTotal: 100,
+        xpSpent: 75,
+        credits: 400,
+        skills: JSON.parse(JSON.stringify(BASE_SKILLS)),
+        activeSpecIndex: 0,
+        specializations: [
+          { name: 'Engineer: Mechanic', type: 'career', costPaid: 0, purchased: ['r1c3', 'r2c3', 'r3c3', 'r4c3', 'r5c3'] }
+        ],
+        signatureAbility: 'Engineer: The Harder They Fall',
+        signaturePurchased: [],
+        weapons: [
+          { id: 'w_holdout', name: 'Holdout Blaster', skill: 'Ranged (Light)', range: 'Short', damage: '5', crit: '4', enc: '1', hp: '1', qualities: 'Stun setting' }
+        ],
+        armorName: '',
+        armorDef: '0',
+        armorSoak: '0',
+        armorEnc: '0 / 0',
+        items: [],
+        crits: [],
+        obligationType: '',
+        obligationNotes: '',
+        motivationType: '',
+        motivationNotes: '',
+        relationships: '',
+        notes: "Talent Notes:\n- Fine Tuning x2 (+2 System Strain reduction)\n- Gearhead x1 (Remove 1 Setback on Mechanics; half mod cost)\n- Bad Motivator x1 (Hard Mechanics check 1/session to break device)\n- Dedication x1 (+1 Intellect: 3 -> 4)"
+      };
+    }
+
+    function createBlankCharacter() {
+      return {
+        id: 'char_' + Date.now(),
+        name: "New Character",
+        alias: "",
+        species: "",
+        career: "Engineer",
+        gender: "",
+        age: "",
+        heightWeight: "",
+        bodyType: "Skin",
+        bodyColor: "",
+        eyeColor: "",
+        quirks: "",
+        features: "",
+        portrait: "",
+        speciesTraits: "",
+        characteristics: { Brawn: 2, Agility: 2, Intellect: 2, Cunning: 2, Willpower: 2, Presence: 2 },
+        woundsThreshold: 12,
+        woundsCurrent: 12,
+        strainThreshold: 12,
+        strainCurrent: 12,
+        soak: 2,
+        defense: 0,
+        encThreshold: '',
+        xpTotal: 100,
+        xpSpent: 0,
+        credits: 500,
+        skills: BASE_SKILLS.map(s => ({ ...s, career: false, rank: 0 })),
+        activeSpecIndex: 0,
+        specializations: [
+          { name: 'Engineer: Mechanic', type: 'career', costPaid: 0, purchased: [] }
+        ],
+        signatureAbility: 'Engineer: The Harder They Fall',
+        signaturePurchased: [],
+        weapons: [],
+        armorName: '',
+        armorDef: '0',
+        armorSoak: '0',
+        armorEnc: '0 / 0',
+        items: [],
+        crits: [],
+        obligationType: '',
+        obligationNotes: '',
+        motivationType: '',
+        motivationNotes: '',
+        relationships: '',
+        notes: ""
+      };
+    }
+
+    function migrateCharacter(c) {
+      if (!c.career) c.career = 'Engineer';
+      if (!c.bodyType) c.bodyType = 'Carapace';
+      if (c.activeSpecIndex === undefined) c.activeSpecIndex = 0;
+      if (!c.signatureAbility) c.signatureAbility = 'Engineer: The Harder They Fall';
+      if (!Array.isArray(c.signaturePurchased)) c.signaturePurchased = [];
+      if (c.specializations) {
+        c.specializations.forEach(sp => {
+          if (!sp.purchased) sp.purchased = [];
+          if (sp.costPaid === undefined) sp.costPaid = 0;
+        });
+      }
+      return c;
+    }
+
+    let roster = loadRoster();
+    let state = getActiveChar();
+
+    function loadRoster() {
+      try {
+        const raw = localStorage.getItem(ROSTER_KEY) || localStorage.getItem('eote_character_roster_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.characters) && parsed.characters.length > 0) {
+            parsed.characters = parsed.characters.map(migrateCharacter);
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      const enji = createEnjiDefault();
+      return { activeId: enji.id, characters: [enji] };
+    }
+
+    function getActiveChar() {
+      let c = roster.characters.find(x => x.id === roster.activeId);
+      if (!c) { c = roster.characters[0]; roster.activeId = c.id; }
+      return c;
+    }
+
+    function saveRoster() {
+      try {
+        localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+        document.getElementById('save-badge').textContent = 'Saved';
+      } catch (e) {
+        document.getElementById('save-badge').textContent = 'Storage Full';
+      }
+    }
+
+    function applyTheme(mode) {
+      const btn = document.getElementById('btn-theme');
+      if (mode === 'dark') {
+        document.documentElement.classList.add('dark');
+        btn.textContent = 'Paper';
+      } else {
+        document.documentElement.classList.remove('dark');
+        btn.textContent = 'Dark';
+      }
+      try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+    }
+
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark') applyTheme('dark');
+    } catch (e) {}
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function getAvailXP() {
+      return (state.xpTotal || 0) - (state.xpSpent || 0);
+    }
+
+    function populateSpecAndSigDropdowns() {
+      const specSel = document.getElementById('new-spec-select');
+      const groups = {};
+      Object.keys(TALENT_TREES).forEach(fullName => {
+        const [career] = fullName.split(': ');
+        if (!groups[career]) groups[career] = [];
+        groups[career].push(fullName);
+      });
+      specSel.innerHTML = Object.entries(groups).map(([career, list]) => {
+        const isCareer = career === state.career;
+        return `<optgroup label="${career} (${isCareer ? 'Career' : 'Non-Career'})">
+          ${list.map(name => `<option value="${name}">${name} (${isCareer ? 'Career' : 'Non-Career'})</option>`).join('')}
+        </optgroup>`;
+      }).join('');
+
+      const sigSel = document.getElementById('sig-ability-select');
+      sigSel.innerHTML = Object.keys(SIGNATURE_ABILITIES).map(sigName =>
+        `<option value="${sigName}" ${state.signatureAbility === sigName ? 'selected' : ''}>${sigName}</option>`
+      ).join('');
+    }
+
+    function renderHeader() {
+      const switcher = document.getElementById('char-switcher');
+      switcher.innerHTML = roster.characters.map(c => `<option value="${c.id}" ${c.id === state.id ? 'selected' : ''}>${escapeHtml(c.name || 'Unnamed')}</option>`).join('');
+
+      document.getElementById('hdr-xp-avail').textContent = getAvailXP();
+      document.getElementById('hdr-xp-total').textContent = state.xpTotal;
+      document.getElementById('xp-modal-total').textContent = state.xpTotal;
+      document.getElementById('xp-modal-spent').textContent = state.xpSpent;
+      document.getElementById('xp-modal-avail').textContent = getAvailXP();
+
+      const hdrImg = document.getElementById('hdr-avatar');
+      const hdrFall = document.getElementById('hdr-avatar-fallback');
+      const mainImg = document.getElementById('main-portrait-img');
+      const mainPh = document.getElementById('main-portrait-placeholder');
+
+      if (state.portrait) {
+        hdrImg.src = state.portrait; hdrImg.classList.remove('hidden'); hdrFall.classList.add('hidden');
+        mainImg.src = state.portrait; mainImg.classList.remove('hidden'); mainPh.classList.add('hidden');
+      } else {
+        hdrImg.classList.add('hidden'); hdrFall.classList.remove('hidden');
+        mainImg.classList.add('hidden'); mainPh.classList.remove('hidden');
+      }
+    }
+
+    function renderProfile() {
+      document.getElementById('sel-career').value = state.career || 'Engineer';
+      document.getElementById('inp-wounds-thresh').value = state.woundsThreshold;
+      document.getElementById('val-wounds-curr').textContent = state.woundsCurrent;
+      document.getElementById('inp-strain-thresh').value = state.strainThreshold;
+      document.getElementById('val-strain-curr').textContent = state.strainCurrent;
+      document.getElementById('val-soak').textContent = state.soak;
+      document.getElementById('val-defense').textContent = state.defense;
+      document.getElementById('front-xp-total').textContent = state.xpTotal;
+      document.getElementById('front-xp-spent').textContent = state.xpSpent;
+      document.getElementById('front-xp-avail').textContent = getAvailXP();
+
+      document.querySelectorAll('[data-field]').forEach(el => {
+        const f = el.dataset.field;
+        if (document.activeElement !== el) {
+          el.value = state[f] ?? '';
+        }
+      });
+
+      const critList = document.getElementById('crit-list');
+      critList.innerHTML = state.crits.length === 0
+        ? '<p class="text-[11px] text-[var(--text-muted)] italic">None</p>'
+        : state.crits.map((c, idx) => `
+          <div class="flex items-center gap-1.5">
+            <input type="text" value="${escapeHtml(c.type)}" data-crit="${idx}:type" placeholder="Injury" class="flex-1 rounded px-2 py-1 text-xs" />
+            <input type="text" value="${escapeHtml(c.severity)}" data-crit="${idx}:severity" placeholder="Sev" class="w-14 rounded px-2 py-1 text-xs" />
+            <button type="button" data-del-crit="${idx}" class="px-2 py-1 rounded bg-slate-700 text-white text-xs font-bold">&times;</button>
+          </div>
+        `).join('');
+    }
+
+    function renderDicePool(charVal, rank) {
+      const poolSize = Math.max(charVal, rank);
+      const upgrades = Math.min(charVal, rank);
+      const greens = poolSize - upgrades;
+      let html = '';
+      for (let i = 0; i < upgrades; i++) html += '<span class="die-prof" title="Proficiency (Yellow)">P</span>';
+      for (let i = 0; i < greens; i++) html += '<span class="die-abil" title="Ability (Green)">A</span>';
+      return html || '<span class="text-[10px] text-[var(--text-muted)]">—</span>';
+    }
+
+    function renderSkills() {
+      const filter = document.getElementById('skill-filter').value;
+      const grid = document.getElementById('char-skills-grid');
+      const charOrder = ['Brawn', 'Agility', 'Intellect', 'Cunning', 'Willpower', 'Presence'];
+
+      grid.innerHTML = charOrder.map(charName => {
+        const charVal = state.characteristics[charName] || 1;
+        const charSkills = state.skills.filter(s => {
+          if (s.char !== charName) return false;
+          if (filter === 'ranked' && s.rank < 1) return false;
+          if (filter === 'career' && !s.career) return false;
+          return true;
+        });
+
+        return `
+          <div class="eote-box p-2.5 flex flex-col">
+            <div class="flex items-center justify-between gap-2 pb-2 mb-1.5 border-b-2 border-[var(--border-main)]">
+              <div class="eote-banner px-3 py-0.5 text-[11px] flex-1 text-center">${charName}</div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-char="${charName}:-1" class="w-5 h-5 rounded bg-slate-700 text-white text-xs font-bold leading-none">-</button>
+                <span class="w-6 text-center text-lg font-black text-amber-700 dark:text-amber-400">${charVal}</span>
+                <button type="button" data-char="${charName}:1" class="w-5 h-5 rounded bg-slate-700 text-white text-xs font-bold leading-none">+</button>
+              </div>
+            </div>
+            <div class="divide-y divide-[var(--border-soft)] text-xs flex-1">
+              ${charSkills.map(s => {
+                const nextRank = s.rank + 1;
+                const nextCost = s.rank >= 5 ? null : (s.career ? 5 * nextRank : (5 * nextRank) + 5);
+                return `
+                  <div class="py-1.5 flex items-center justify-between gap-1.5">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <button type="button" data-toggle-career="${s.id}" title="Toggle Career Skill" class="w-3.5 h-3.5 rounded-full border-2 shrink-0 ${s.career ? 'bg-amber-600 border-amber-700 dark:bg-amber-400 dark:border-amber-300' : 'border-[var(--border-main)] bg-transparent'}"></button>
+                      <span class="font-semibold truncate">${s.name}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <div class="flex items-center gap-0.5">${renderDicePool(charVal, s.rank)}</div>
+                      ${nextCost !== null ? `<span class="text-[9px] text-[var(--text-muted)] hidden sm:inline">${nextCost}xp</span>` : ''}
+                      <button type="button" data-skill-adj="${s.id}:-1" class="w-5 h-5 rounded bg-slate-700 text-white text-xs font-bold">-</button>
+                      <span class="w-4 text-center font-black ${s.rank > 0 ? 'text-amber-700 dark:text-amber-400' : 'text-[var(--text-muted)]'}">${s.rank}</span>
+                      <button type="button" data-skill-adj="${s.id}:1" class="w-5 h-5 rounded bg-slate-700 text-white text-xs font-bold">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGear() {
+      document.getElementById('val-credits').textContent = state.credits;
+      let encCurr = 0;
+      state.weapons.forEach(w => encCurr += (parseFloat(w.enc) || 0));
+      state.items.forEach(it => encCurr += ((parseFloat(it.enc) || 0) * (parseFloat(it.qty) || 1)));
+      document.getElementById('val-enc-curr').textContent = encCurr;
+      const encInp = document.getElementById('inp-enc-thresh');
+      if (document.activeElement !== encInp) encInp.value = state.encThreshold ?? '';
+
+      const wList = document.getElementById('weapons-list');
+      wList.innerHTML = state.weapons.length === 0
+        ? '<p class="text-xs text-[var(--text-muted)] italic">No weapons added.</p>'
+        : state.weapons.map((w, idx) => `
+          <div class="eote-subpanel rounded p-2.5 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <input type="text" value="${escapeHtml(w.name)}" data-weapon="${idx}:name" placeholder="Weapon Name" class="font-bold text-xs sm:text-sm rounded px-2 py-1 flex-1" />
+              <button type="button" data-del-weapon="${idx}" class="px-2 py-1 rounded bg-slate-700 text-white text-xs font-bold">&times;</button>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+              <div><label class="text-[9px] font-bold uppercase text-[var(--text-muted)]">Skill</label><input type="text" value="${escapeHtml(w.skill)}" data-weapon="${idx}:skill" class="w-full rounded px-1.5 py-1 text-xs" /></div>
+              <div><label class="text-[9px] font-bold uppercase text-[var(--text-muted)]">Range</label><input type="text" value="${escapeHtml(w.range)}" data-weapon="${idx}:range" class="w-full rounded px-1.5 py-1 text-xs" /></div>
+              <div><label class="text-[9px] font-bold uppercase text-[var(--text-muted)]">Damage</label><input type="text" value="${escapeHtml(w.damage)}" data-weapon="${idx}:damage" class="w-full rounded px-1.5 py-1 text-xs" /></div>
+              <div><label class="text-[9px] font-bold uppercase text-[var(--text-muted)]">Crit</label><input type="text" value="${escapeHtml(w.crit)}" data-weapon="${idx}:crit" class="w-full rounded px-1.5 py-1 text-xs" /></div>
+              <div><label class="text-[9px] font-bold uppercase text-[var(--text-muted)]">Enc</label><input type="text" value="${escapeHtml(w.enc)}" data-weapon="${idx}:enc" class="w-full rounded px-1.5 py-1 text-xs" /></div>
+              <div><label class="text-[9px] font-bold uppercase text-[var(--text-muted)]">HP</label><input type="text" value="${escapeHtml(w.hp)}" data-weapon="${idx}:hp" class="w-full rounded px-1.5 py-1 text-xs" /></div>
+            </div>
+            <input type="text" value="${escapeHtml(w.qualities)}" data-weapon="${idx}:qualities" placeholder="Special Qualities / Mods" class="w-full rounded px-2 py-1 text-xs" />
+          </div>
+        `).join('');
+
+      const iList = document.getElementById('items-list');
+      iList.innerHTML = state.items.length === 0
+        ? '<p class="text-xs text-[var(--text-muted)] italic">No possessions logged yet.</p>'
+        : state.items.map((it, idx) => `
+          <div class="flex items-center gap-2 text-xs">
+            <input type="text" value="${escapeHtml(it.name)}" data-item="${idx}:name" placeholder="Item" class="flex-1 rounded px-2 py-1" />
+            <input type="number" value="${escapeHtml(it.qty)}" data-item="${idx}:qty" placeholder="Qty" class="w-14 rounded px-2 py-1 text-center" />
+            <input type="number" value="${escapeHtml(it.enc)}" data-item="${idx}:enc" placeholder="Enc" class="w-14 rounded px-2 py-1 text-center" />
+            <button type="button" data-del-item="${idx}" class="px-2 py-1 rounded bg-slate-700 text-white text-xs font-bold">&times;</button>
+          </div>
+        `).join('');
+    }
+
+    function renderSignatureAbility() {
+      const sig = SIGNATURE_ABILITIES[state.signatureAbility] || SIGNATURE_ABILITIES['Engineer: The Harder They Fall'];
+      const cont = document.getElementById('sig-ability-container');
+      const bought = state.signaturePurchased || [];
+
+      const renderSigCard = (node, isBase = false) => {
+        const isBought = bought.includes(node.id);
+        const headClass = isBase ? 'talent-head-active' : 'talent-head-passive';
+        return `
+          <button type="button" data-sig-node="${node.id}:${node.cost}" class="talent-card ${isBought ? 'purchased' : ''} rounded text-left flex flex-col justify-between overflow-hidden w-full">
+            <div>
+              <div class="${headClass} px-2.5 py-1 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-black uppercase truncate">${node.name}</span>
+                <span class="text-[10px] font-bold opacity-90 shrink-0">${isBase ? 'BASE' : 'UPGRADE'}</span>
+              </div>
+              <p class="p-2 text-[10px] leading-snug font-medium">${node.desc}</p>
+            </div>
+            <div class="px-2 py-1 text-center text-[10px] font-black uppercase tracking-wider ${isBought ? 'bg-amber-600 text-white' : 'bg-[#1c2026] text-slate-200'}">
+              ${isBought ? `Purchased (${node.cost} XP)` : `Cost ${node.cost}`}
+            </div>
+          </button>
+        `;
+      };
+
+      cont.innerHTML = `
+        <div>${renderSigCard(sig.base, true)}</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          ${sig.r1.map(nd => renderSigCard(nd, false)).join('')}
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          ${sig.r2.map(nd => renderSigCard(nd, false)).join('')}
+        </div>
+      `;
+    }
+
+    function renderTalents() {
+      if (state.activeSpecIndex >= state.specializations.length) state.activeSpecIndex = 0;
+      const activeSpec = state.specializations[state.activeSpecIndex];
+      const treeNodes = TALENT_TREES[activeSpec.name] || TALENT_TREES['Engineer: Mechanic'];
+
+      document.getElementById('active-tree-title').textContent = `${activeSpec.name} Talent Tree`;
+      document.getElementById('spec-count-label').textContent = state.specializations.length;
+
+      document.getElementById('specs-list').innerHTML = state.specializations.map((sp, i) => {
+        const isActive = i === state.activeSpecIndex;
+        return `
+          <div class="inline-flex items-center rounded overflow-hidden border ${isActive ? 'border-amber-400 bg-amber-600 text-white shadow' : 'border-sky-700 bg-sky-700/90 text-white'}">
+            <button type="button" data-switch-spec="${i}" class="px-2.5 py-1 text-xs font-bold">
+              ${escapeHtml(sp.name)}${sp.costPaid > 0 ? ` (${sp.costPaid} XP)` : ''}
+            </button>
+            ${i > 0 ? `<button type="button" data-del-spec="${i}" title="Remove & Refund XP" class="px-2 py-1 bg-black/25 hover:bg-black/40 text-xs font-bold">&times;</button>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const grid = document.getElementById('talent-tree-grid');
+      grid.innerHTML = treeNodes.map(node => {
+        const isBought = activeSpec.purchased.includes(node.id);
+        const headClass = node.type === 'Active' ? 'talent-head-active' : 'talent-head-passive';
+        return `
+          <button type="button" id="node-${node.id}" data-talent="${node.id}" class="talent-card ${isBought ? 'purchased' : ''} rounded text-left flex flex-col justify-between overflow-hidden min-h-[136px]">
+            <div>
+              <div class="${headClass} px-2 py-1 flex items-center justify-between gap-1">
+                <span class="text-[11px] font-black uppercase truncate">${node.name}</span>
+                ${node.ranked ? '<span class="ranked-diamond" title="Ranked"></span>' : ''}
+              </div>
+              <p class="p-2 text-[10px] leading-snug font-medium">${node.desc}</p>
+            </div>
+            <div class="px-2 py-1 text-center text-[10px] font-black uppercase tracking-wider ${isBought ? 'bg-amber-600 text-white' : 'bg-[#1c2026] text-slate-200'}">
+              ${isBought ? `Purchased (${node.cost} XP)` : `Cost ${node.cost}`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      requestAnimationFrame(() => drawTreeConnectors(treeNodes));
+
+      const counts = {};
+      let allTreesXP = 0;
+      state.specializations.forEach(sp => {
+        const nodes = TALENT_TREES[sp.name] || [];
+        sp.purchased.forEach(id => {
+          const nd = nodes.find(t => t.id === id);
+          if (nd) { counts[nd.name] = (counts[nd.name] || 0) + 1; allTreesXP += nd.cost; }
+        });
+      });
+      // Include signature ability XP
+      const sig = SIGNATURE_ABILITIES[state.signatureAbility];
+      if (sig) {
+        const allSig = [sig.base, ...sig.r1, ...sig.r2];
+        (state.signaturePurchased || []).forEach(sid => {
+          const sn = allSig.find(x => x.id === sid);
+          if (sn) { counts[`Sig: ${sn.name}`] = (counts[`Sig: ${sn.name}`] || 0) + 1; allTreesXP += sn.cost; }
+        });
+      }
+
+      document.getElementById('tree-xp-spent').textContent = allTreesXP;
+      const summaryEl = document.getElementById('purchased-talents-summary');
+      const entries = Object.entries(counts);
+      summaryEl.innerHTML = entries.length === 0
+        ? '<span class="text-[var(--text-muted)] italic">No talents purchased yet.</span>'
+        : entries.map(([name, rank]) => `<span class="px-2 py-0.5 rounded bg-amber-600 text-white font-bold shadow-sm">${name}${rank > 1 ? ` &times;${rank}` : ''}</span>`).join('');
+
+      renderSignatureAbility();
+      updateNextSpecCost();
+    }
+
+    function updateNextSpecCost() {
+      const fullName = document.getElementById('new-spec-select').value;
+      const [specCareer] = fullName.split(': ');
+      const isCareer = specCareer === state.career;
+      const nextCount = state.specializations.length + 1;
+      document.getElementById('next-spec-cost').textContent = (10 * nextCount) + (isCareer ? 0 : 10);
+    }
+
+    function drawTreeConnectors(treeNodes) {
+      const svg = document.getElementById('tree-connectors');
+      const wrapper = document.getElementById('talent-tree-wrapper');
+      if (!svg || !wrapper || wrapper.offsetWidth === 0) return;
+      const activeSpec = state.specializations[state.activeSpecIndex];
+      const nodes = treeNodes || TALENT_TREES[activeSpec.name] || [];
+      const wRect = wrapper.getBoundingClientRect();
+      let lines = '';
+      nodes.forEach(node => {
+        const el = document.getElementById(`node-${node.id}`);
+        if (!el) return;
+        const r1 = el.getBoundingClientRect();
+        const x1 = r1.left - wRect.left + r1.width / 2;
+        const y1 = r1.top - wRect.top + r1.height / 2;
+        if (node.right) {
+          const rEl = document.getElementById(`node-r${node.row}c${node.col + 1}`);
+          if (rEl) {
+            const r2 = rEl.getBoundingClientRect();
+            lines += `<line x1="${x1}" y1="${y1}" x2="${r2.left - wRect.left + r2.width / 2}" y2="${r2.top - wRect.top + r2.height / 2}" stroke="#64748b" stroke-width="4" />`;
+          }
+        }
+        if (node.down) {
+          const dEl = document.getElementById(`node-r${node.row + 1}c${node.col}`);
+          if (dEl) {
+            const r2 = dEl.getBoundingClientRect();
+            lines += `<line x1="${x1}" y1="${y1}" x2="${r2.left - wRect.left + r2.width / 2}" y2="${r2.top - wRect.top + r2.height / 2}" stroke="#64748b" stroke-width="4" />`;
+          }
+        }
+      });
+      svg.innerHTML = lines;
+    }
+
+    function renderRosterModal() {
+      const list = document.getElementById('roster-list');
+      list.innerHTML = roster.characters.map(c => `
+        <div class="eote-subpanel rounded p-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">${escapeHtml(c.name || 'Unnamed')}</div>
+            <div class="text-[10px] text-[var(--text-muted)] truncate">${escapeHtml(c.species || 'Species')} &bull; ${escapeHtml(c.career || 'Career')}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${c.id === state.id
+              ? '<span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">Active</span>'
+              : `<button type="button" data-select-char="${c.id}" class="px-2 py-1 rounded bg-slate-700 text-white text-[11px] font-semibold">Open</button>`}
+            ${roster.characters.length > 1
+              ? `<button type="button" data-delete-char="${c.id}" class="px-2 py-1 rounded bg-rose-700 hover:bg-rose-600 text-white text-[11px] font-bold">Delete</button>`
+              : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      state = getActiveChar();
+      populateSpecAndSigDropdowns();
+      renderHeader();
+      renderProfile();
+      renderSkills();
+      renderTalents();
+      renderGear();
+    }
+
+    document.querySelectorAll('.portrait-file-input').forEach(inp => {
+      inp.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const targetW = 300, targetH = 360;
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            const scale = Math.max(targetW / img.width, targetH / img.height);
+            const w = img.width * scale;
+            const h = img.height * scale;
+            ctx.drawImage(img, (targetW - w) / 2, (targetH - h) / 2, w, h);
+            state.portrait = canvas.toDataURL('image/jpeg', 0.82);
+            saveRoster();
+            renderHeader();
+            showToast('Portrait saved (300x360)');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+    });
+
+    document.getElementById('btn-remove-portrait').addEventListener('click', () => {
+      state.portrait = '';
+      saveRoster();
+      renderHeader();
+      showToast('Portrait cleared');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+        if (btn.dataset.tab === 'talents') requestAnimationFrame(() => drawTreeConnectors());
+      });
+    });
+
+    document.addEventListener('click', e => {
+      const t = e.target.closest('button');
+      if (!t) return;
+
+      if (t.dataset.adj) {
+        const [field, delta] = t.dataset.adj.split(':');
+        state[field] = Math.max(0, (state[field] || 0) + parseInt(delta, 10));
+        saveRoster();
+        renderProfile();
+      }
+      if (t.dataset.char) {
+        const [key, delta] = t.dataset.char.split(':');
+        state.characteristics[key] = Math.min(6, Math.max(1, (state.characteristics[key] || 1) + parseInt(delta, 10)));
+        saveRoster();
+        renderSkills();
+      }
+      if (t.dataset.toggleCareer) {
+        const s = state.skills.find(x => x.id === t.dataset.toggleCareer);
+        if (s) { s.career = !s.career; saveRoster(); renderSkills(); }
+      }
+      if (t.dataset.skillAdj) {
+        const [id, dStr] = t.dataset.skillAdj.split(':');
+        const delta = parseInt(dStr, 10);
+        const s = state.skills.find(x => x.id === id);
+        if (!s) return;
+        const spendXP = document.getElementById('chk-spend-xp-skills').checked;
+        if (delta > 0 && s.rank < 5) {
+          const cost = s.career ? 5 * (s.rank + 1) : (5 * (s.rank + 1)) + 5;
+          if (spendXP && getAvailXP() < cost) { showToast(`Need ${cost} XP (${getAvailXP()} left)`); return; }
+          s.rank += 1;
+          if (spendXP) state.xpSpent += cost;
+          showToast(`${s.name} -> Rank ${s.rank}${spendXP ? ` (-${cost} XP)` : ''}`);
+        } else if (delta < 0 && s.rank > 0) {
+          const refund = s.career ? 5 * s.rank : (5 * s.rank) + 5;
+          s.rank -= 1;
+          if (spendXP) state.xpSpent = Math.max(0, state.xpSpent - refund);
+        }
+        saveRoster();
+        renderHeader();
+        renderProfile();
+        renderSkills();
+      }
+      if (t.dataset.switchSpec !== undefined) {
+        state.activeSpecIndex = parseInt(t.dataset.switchSpec, 10);
+        saveRoster();
+        renderTalents();
+      }
+      if (t.dataset.delSpec !== undefined) {
+        const idx = parseInt(t.dataset.delSpec, 10);
+        const sp = state.specializations[idx];
+        if (!sp) return;
+        let refund = sp.costPaid || 0;
+        const nodes = TALENT_TREES[sp.name] || [];
+        (sp.purchased || []).forEach(tid => {
+          const nd = nodes.find(x => x.id === tid);
+          if (nd) refund += nd.cost;
+        });
+        state.xpSpent = Math.max(0, state.xpSpent - refund);
+        state.specializations.splice(idx, 1);
+        if (state.activeSpecIndex >= state.specializations.length) state.activeSpecIndex = 0;
+        saveRoster();
+        renderHeader();
+        renderProfile();
+        renderTalents();
+        showToast(`Removed ${sp.name} (+${refund} XP refunded)`);
+      }
+      if (t.dataset.talent) {
+        const id = t.dataset.talent;
+        const activeSpec = state.specializations[state.activeSpecIndex];
+        const nodes = TALENT_TREES[activeSpec.name] || [];
+        const node = nodes.find(n => n.id === id);
+        if (!node) return;
+        const spendXP = document.getElementById('chk-spend-xp-talents').checked;
+        const idx = activeSpec.purchased.indexOf(id);
+        if (idx === -1) {
+          if (spendXP && getAvailXP() < node.cost) { showToast(`Need ${node.cost} XP`); return; }
+          activeSpec.purchased.push(id);
+          if (spendXP) state.xpSpent += node.cost;
+          showToast(`Bought ${node.name} (-${node.cost} XP)`);
+        } else {
+          activeSpec.purchased.splice(idx, 1);
+          if (spendXP) state.xpSpent = Math.max(0, state.xpSpent - node.cost);
+          showToast(`Removed ${node.name}`);
+        }
+        saveRoster();
+        renderHeader();
+        renderProfile();
+        renderTalents();
+      }
+      if (t.dataset.sigNode) {
+        const [sid, costStr] = t.dataset.sigNode.split(':');
+        const cost = parseInt(costStr, 10);
+        const spendXP = document.getElementById('chk-spend-xp-talents').checked;
+        const idx = state.signaturePurchased.indexOf(sid);
+        if (idx === -1) {
+          if (spendXP && getAvailXP() < cost) { showToast(`Need ${cost} XP`); return; }
+          state.signaturePurchased.push(sid);
+          if (spendXP) state.xpSpent += cost;
+          showToast(`Signature node bought (-${cost} XP)`);
+        } else {
+          state.signaturePurchased.splice(idx, 1);
+          if (spendXP) state.xpSpent = Math.max(0, state.xpSpent - cost);
+          showToast('Signature node removed');
+        }
+        saveRoster();
+        renderHeader();
+        renderProfile();
+        renderTalents();
+      }
+      if (t.dataset.credits) {
+        state.credits = Math.max(0, (state.credits || 0) + parseInt(t.dataset.credits, 10));
+        saveRoster();
+        renderGear();
+      }
+      if (t.dataset.addXp) {
+        const amt = parseInt(t.dataset.addXp, 10);
+        state.xpTotal += amt;
+        saveRoster();
+        renderHeader();
+        renderProfile();
+        showToast(`Added +${amt} XP`);
+      }
+      if (t.dataset.delWeapon !== undefined) { state.weapons.splice(parseInt(t.dataset.delWeapon, 10), 1); saveRoster(); renderGear(); }
+      if (t.dataset.delItem !== undefined) { state.items.splice(parseInt(t.dataset.delItem, 10), 1); saveRoster(); renderGear(); }
+      if (t.dataset.delCrit !== undefined) { state.crits.splice(parseInt(t.dataset.delCrit, 10), 1); saveRoster(); renderProfile(); }
+      if (t.dataset.selectChar) {
+        roster.activeId = t.dataset.selectChar;
+        saveRoster();
+        renderAll();
+        document.getElementById('modal-roster').classList.add('hidden');
+      }
+      if (t.dataset.deleteChar && roster.characters.length > 1) {
+        const id = t.dataset.deleteChar;
+        roster.characters = roster.characters.filter(c => c.id !== id);
+        if (roster.activeId === id) roster.activeId = roster.characters[0].id;
+        saveRoster();
+        renderRosterModal();
+        renderAll();
+        showToast('Character deleted');
+      }
+    });
+
+    document.addEventListener('input', e => {
+      const el = e.target;
+      if (el.dataset.field) {
+        state[el.dataset.field] = el.value;
+        saveRoster();
+        if (el.dataset.field === 'name') renderHeader();
+      }
+      if (el.id === 'inp-wounds-thresh') { state.woundsThreshold = parseInt(el.value, 10) || 0; saveRoster(); }
+      if (el.id === 'inp-strain-thresh') { state.strainThreshold = parseInt(el.value, 10) || 0; saveRoster(); }
+      if (el.id === 'inp-enc-thresh') { state.encThreshold = el.value; saveRoster(); }
+      if (el.id === 'inp-credits-custom') {
+        const v = parseInt(el.value, 10);
+        if (!isNaN(v)) { state.credits = Math.max(0, v); saveRoster(); document.getElementById('val-credits').textContent = state.credits; }
+      }
+      if (el.dataset.weapon) {
+        const [idx, key] = el.dataset.weapon.split(':');
+        state.weapons[parseInt(idx, 10)][key] = el.value;
+        saveRoster();
+        if (key === 'enc') renderGear();
+      }
+      if (el.dataset.item) {
+        const [idx, key] = el.dataset.item.split(':');
+        state.items[parseInt(idx, 10)][key] = el.value;
+        saveRoster();
+        if (key === 'enc' || key === 'qty') renderGear();
+      }
+      if (el.dataset.crit) {
+        const [idx, key] = el.dataset.crit.split(':');
+        state.crits[parseInt(idx, 10)][key] = el.value;
+        saveRoster();
+      }
+    });
+
+    document.getElementById('sel-career').addEventListener('change', e => {
+      state.career = e.target.value;
+      saveRoster();
+      populateSpecAndSigDropdowns();
+      updateNextSpecCost();
+    });
+
+    document.getElementById('sig-ability-select').addEventListener('change', e => {
+      // Refund any previously bought sig nodes when switching signature ability
+      const oldSig = SIGNATURE_ABILITIES[state.signatureAbility];
+      let refund = 0;
+      if (oldSig && state.signaturePurchased.length > 0) {
+        const allOld = [oldSig.base, ...oldSig.r1, ...oldSig.r2];
+        state.signaturePurchased.forEach(sid => {
+          const sn = allOld.find(x => x.id === sid);
+          if (sn) refund += sn.cost;
+        });
+        state.xpSpent = Math.max(0, state.xpSpent - refund);
+      }
+      state.signatureAbility = e.target.value;
+      state.signaturePurchased = [];
+      saveRoster();
+      renderHeader();
+      renderProfile();
+      renderTalents();
+      if (refund > 0) showToast(`Switched Signature Ability (+${refund} XP refunded)`);
+    });
+
+    document.getElementById('char-switcher').addEventListener('change', e => {
+      roster.activeId = e.target.value;
+      saveRoster();
+      renderAll();
+    });
+    document.getElementById('skill-filter').addEventListener('change', renderSkills);
+    document.getElementById('new-spec-select').addEventListener('change', updateNextSpecCost);
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    });
+
+    document.getElementById('btn-buy-spec').addEventListener('click', () => {
+      const name = document.getElementById('new-spec-select').value;
+      const [specCareer] = name.split(': ');
+      const isCareer = specCareer === state.career;
+      const nextCount = state.specializations.length + 1;
+      const cost = (10 * nextCount) + (isCareer ? 0 : 10);
+      if (getAvailXP() < cost) { showToast(`Need ${cost} XP`); return; }
+      state.specializations.push({ name, type: isCareer ? 'career' : 'noncareer', costPaid: cost, purchased: [] });
+      state.xpSpent += cost;
+      state.activeSpecIndex = state.specializations.length - 1;
+      saveRoster();
+      renderHeader();
+      renderProfile();
+      renderTalents();
+      showToast(`Unlocked ${name} (-${cost} XP)`);
+    });
+
+    document.getElementById('btn-add-weapon').addEventListener('click', () => {
+      state.weapons.push({ id: 'w_' + Date.now(), name: 'New Weapon', skill: 'Ranged (Light)', range: 'Short', damage: '5', crit: '3', enc: '1', hp: '0', qualities: '' });
+      saveRoster();
+      renderGear();
+    });
+    document.getElementById('btn-add-item').addEventListener('click', () => {
+      state.items.push({ name: 'Tool Kit', qty: 1, enc: 1 });
+      saveRoster();
+      renderGear();
+    });
+    document.getElementById('btn-add-crit').addEventListener('click', () => {
+      state.crits.push({ type: '', severity: '' });
+      saveRoster();
+      renderProfile();
+    });
+
+    document.getElementById('btn-xp-modal').addEventListener('click', () => document.getElementById('modal-xp').classList.remove('hidden'));
+    document.getElementById('btn-open-xp-front').addEventListener('click', () => document.getElementById('modal-xp').classList.remove('hidden'));
+    document.getElementById('close-xp-modal').addEventListener('click', () => document.getElementById('modal-xp').classList.add('hidden'));
+    document.getElementById('btn-apply-custom-xp').addEventListener('click', () => {
+      const inp = document.getElementById('inp-custom-xp');
+      const val = parseInt(inp.value, 10);
+      if (!isNaN(val)) {
+        state.xpTotal = Math.max(0, state.xpTotal + val);
+        inp.value = '';
+        saveRoster();
+        renderHeader();
+        renderProfile();
+        showToast('XP updated');
+      }
+    });
+
+    document.getElementById('btn-roster-modal').addEventListener('click', () => {
+      renderRosterModal();
+      document.getElementById('modal-roster').classList.remove('hidden');
+    });
+    document.getElementById('close-roster-modal').addEventListener('click', () => document.getElementById('modal-roster').classList.add('hidden'));
+    document.getElementById('btn-new-char').addEventListener('click', () => {
+      const nc = createBlankCharacter();
+      roster.characters.push(nc);
+      roster.activeId = nc.id;
+      saveRoster();
+      renderRosterModal();
+      renderAll();
+      document.getElementById('modal-roster').classList.add('hidden');
+      showToast('Created new blank sheet');
+    });
+    document.getElementById('btn-dup-char').addEventListener('click', () => {
+      const copy = JSON.parse(JSON.stringify(state));
+      copy.id = 'char_' + Date.now();
+      copy.name = (copy.name || 'Character') + ' (Copy)';
+      roster.characters.push(copy);
+      roster.activeId = copy.id;
+      saveRoster();
+      renderRosterModal();
+      renderAll();
+      document.getElementById('modal-roster').classList.add('hidden');
+      showToast('Duplicated character');
+    });
+
+    document.getElementById('btn-data-modal').addEventListener('click', () => {
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+      document.getElementById('modal-data').classList.remove('hidden');
+    });
+    document.getElementById('close-data-modal').addEventListener('click', () => document.getElementById('modal-data').classList.add('hidden'));
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(roster, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'eote_character_roster.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Roster backup downloaded!');
+    });
+
+    document.getElementById('inp-import-json').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.characters && Array.isArray(parsed.characters)) {
+            roster = parsed;
+            roster.characters = roster.characters.map(migrateCharacter);
+          } else {
+            const imp = migrateCharacter({ ...createBlankCharacter(), ...parsed, id: parsed.id || ('char_' + Date.now()) });
+            roster.characters.push(imp);
+            roster.activeId = imp.id;
+          }
+          saveRoster();
+          renderAll();
+          document.getElementById('modal-data').classList.add('hidden');
+          showToast('Roster imported!');
+        } catch (err) {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-reset-confirm').addEventListener('click', () => document.getElementById('reset-confirm-box').classList.remove('hidden'));
+    document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('reset-confirm-box').classList.add('hidden'));
+    document.getElementById('btn-reset-yes').addEventListener('click', () => {
+      const idx = roster.characters.findIndex(c => c.id === state.id);
+      const fresh = createEnjiDefault();
+      fresh.id = state.id;
+      if (idx !== -1) roster.characters[idx] = fresh;
+      saveRoster();
+      renderAll();
+      document.getElementById('modal-data').classList.add('hidden');
+      showToast('Reset to 25 XP snapshot');
+    });
+
+    window.addEventListener('resize', () => drawTreeConnectors());
+    renderAll();
+  </script>
+</body>
+</html>
